@@ -1,6 +1,6 @@
 # DEVA TV - React Web Application
 
-A modern, high-performance, responsive React application cloned and customized from the architecture of **Madha TV** for **Deva TV**.
+The official modern, high-performance, responsive React web application for **Deva TV**.
 
 Built with **React 18 + Vite + Tailwind CSS + Lucide React**.
 
