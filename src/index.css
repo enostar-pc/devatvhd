@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0B1A4A;
+  --royal-blue: #1B3A8C;
+  --forest-green: #0B3D2E;
+  --emerald: #116149;
+  --gold-star: #FFD700;
+  --gold-light: #FBBF24;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1e293b;
+  background-color: #f8fafc;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Outfit', 'Poppins', sans-serif;
+}
+
+/* Gradients */
+.bg-gradient-royal {
+  background: linear-gradient(135deg, #0B1A4A 0%, #132766 50%, #1B3A8C 100%);
+}
+
+.bg-gradient-forest {
+  background: linear-gradient(135deg, #0B3D2E 0%, #0E4E3A 50%, #116149 100%);
+}
+
+/* Celestial Gold Stars Pattern Overlay */
+.stars-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 20px 30px, #FFD700 100%, transparent),
+    radial-gradient(1.5px 1.5px at 100px 80px, #FBBF24 100%, transparent),
+    radial-gradient(2px 2px at 180px 140px, #FFD700 100%, transparent),
+    radial-gradient(1.5px 1.5px at 260px 40px, #FBBF24 100%, transparent),
+    radial-gradient(2px 2px at 340px 110px, #FFE57F 100%, transparent),
+    radial-gradient(1px 1px at 420px 70px, #FFD700 100%, transparent),
+    radial-gradient(2px 2px at 500px 160px, #FBBF24 100%, transparent);
+  background-size: 550px 220px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Golden Lights Glow Overlay (For Forest Green & Emerald sections) */
+.gold-lights-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 15% 25%, rgba(251, 191, 36, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(255, 215, 0, 0.16) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Pulsing Red Live Badge */
+.pulse-live {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  animation: pulse-animation 1.5s infinite;
+}
+
+@keyframes pulse-animation {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    transform: scale(0.95);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    transform: scale(1.1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    transform: scale(0.95);
+  }
+}
+
+/* Golden Gradient Button with Gold Glow */
+.btn-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 6px 22px rgba(251, 191, 36, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Emerald Button with Gold Accents */
+.btn-emerald {
+  background: linear-gradient(135deg, #116149 0%, #0B3D2E 100%);
+  color: #ffffff;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(17, 97, 73, 0.35);
+}
+
+.btn-emerald:hover {
+  background: linear-gradient(135deg, #188665 0%, #116149 100%);
+  box-shadow: 0 6px 20px rgba(17, 97, 73, 0.5);
+  border-color: rgba(255, 215, 0, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Broadcast Ticker */
+.broadcast-ticker {
+  background: #081335;
+  color: #f8fafc;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-content {
+  display: inline-block;
+  white-space: nowrap !important;
+  padding-left: 100%;
+  animation: ticker-slide 35s linear infinite;
+  will-change: transform;
+}
+
+@keyframes ticker-slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+.ticker-content:hover {
+  animation-play-state: paused;
+}
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(11, 26, 74, 0.12);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1B3A8C;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0B1A4A;
+}
+
+/* Video Player Aspect Ratio */
+.video-responsive {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.video-responsive iframe,
+.video-responsive video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

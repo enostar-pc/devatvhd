@@ -1,0 +1,193 @@
+import React, { useState } from 'react';
+import { useChannel } from '../context/ChannelContext';
+import { MapPin, Phone, Mail, Send, Navigation, ExternalLink } from 'lucide-react';
+
+export const ContactSection = () => {
+  const { config, showToast } = useChannel();
+  const [formData, setFormData] = useState({
+    name: '',
+    contact: '',
+    subject: '',
+    message: ''
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    showToast(`Thank you, ${formData.name}. Your message has been sent to the Deva TV desk.`, 'success');
+    setFormData({ name: '', contact: '', subject: '', message: '' });
+  };
+
+  return (
+    <section id="contact" className="py-20 bg-slate-50 border-t border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-xs font-bold uppercase tracking-widest text-amber-600 bg-amber-100/70 px-3 py-1 rounded-full">
+            Get in Touch
+          </span>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 font-heading">
+            Contact {config.name} Media Centre
+          </h2>
+          <p className="text-slate-600 text-sm mt-2">
+            We welcome your feedback, testimonies, program proposals, and prayer requests.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          {/* Contact Details & Studio Location Map */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+              <span className="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                <MapPin className="w-6 h-6" />
+              </span>
+              <div>
+                <h4 className="font-bold text-slate-800 text-sm">Studio & Office Address</h4>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  {config.contact.address}
+                </p>
+                <a
+                  href={config.contact.googleMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-amber-700 hover:text-amber-800 hover:underline font-bold text-xs inline-flex items-center gap-1 mt-2"
+                >
+                  <Navigation className="w-3.5 h-3.5" /> View on Google Maps &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+              <span className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl shrink-0">
+                <Phone className="w-6 h-6" />
+              </span>
+              <div>
+                <h4 className="font-bold text-slate-800 text-sm">Telephone Hotline</h4>
+                <p className="text-xs text-slate-600 mt-1">
+                  General Office: <span className="font-semibold">{config.contact.phone1}</span>
+                </p>
+                <p className="text-xs text-slate-600">
+                  Prayer Line: <span className="font-semibold text-amber-600">{config.contact.prayerHotline}</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+              <span className="w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-xl shrink-0">
+                <Mail className="w-6 h-6" />
+              </span>
+              <div>
+                <h4 className="font-bold text-slate-800 text-sm">Official Email</h4>
+                <p className="text-xs text-slate-600 mt-1">
+                  General Inquiries: <span className="font-semibold">{config.contact.email}</span>
+                </p>
+                <p className="text-xs text-slate-600">
+                  Prayer Petitions: <span className="font-semibold">{config.contact.prayerEmail}</span>
+                </p>
+              </div>
+            </div>
+
+            {/* Studio Map Box */}
+            <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
+              <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs font-bold text-slate-700">
+                <span className="flex items-center gap-1.5 text-slate-900">
+                  <MapPin className="w-4 h-4 text-red-500" /> Deva Tv Studio Map
+                </span>
+                <a
+                  href={config.contact.googleMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-amber-700 hover:underline flex items-center gap-1"
+                >
+                  Directions <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+              <div className="w-full h-48 relative">
+                <iframe
+                  title="Deva Tv Location Map"
+                  src={config.contact.mapEmbedUrl}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          {/* Feedback Form */}
+          <div className="lg:col-span-7">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+              <h4 className="font-bold text-slate-900 text-base mb-4 font-heading">
+                Send Us a Direct Message
+              </h4>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                      Your Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="John Peter"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-amber-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                      Email / Phone *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="john@example.com"
+                      value={formData.contact}
+                      onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-amber-500 focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                    Subject
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Program feedback / Question"
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-amber-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                    Message *
+                  </label>
+                  <textarea
+                    rows="4"
+                    required
+                    placeholder="Type your message here..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-amber-500 focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="btn-gold font-bold text-xs uppercase tracking-wider py-3 px-6 rounded-xl flex items-center justify-center gap-2 shadow"
+                >
+                  <Send className="w-4 h-4" /> Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
+};
