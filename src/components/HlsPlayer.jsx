@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Hls from 'hls.js';
 import { Volume2, VolumeX, RotateCcw, Maximize, AlertCircle } from 'lucide-react';
+import { getSecureStreamUrl } from '../utils/security';
 
 export const HlsPlayer = ({
-  streamUrl = 'https://applelive.in/devatv/devatv/index.m3u8',
+  streamUrl = '4U3Mt5CelRmbp9id0FmdlR2L2RXY2VGZv4WauUmdpxWZsBHch9yL6MHc0RHa',
   title = 'Deva TV 24x7 Live Broadcast',
   className = ''
 }) => {
@@ -14,10 +15,13 @@ export const HlsPlayer = ({
   const [hasError, setHasError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
+  // Resolved in-memory stream URL
+  const resolvedUrl = getSecureStreamUrl(streamUrl);
+
   // Initialize HLS player
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !resolvedUrl) return;
 
     setHasError(false);
     setErrorMessage('');
@@ -34,7 +38,7 @@ export const HlsPlayer = ({
       });
       hlsRef.current = hlsInstance;
 
-      hlsInstance.loadSource(streamUrl);
+      hlsInstance.loadSource(resolvedUrl);
       hlsInstance.attachMedia(video);
 
       hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
@@ -52,15 +56,12 @@ export const HlsPlayer = ({
         if (data.fatal) {
           switch (data.type) {
             case Hls.ErrorTypes.NETWORK_ERROR:
-              console.warn('HLS Network error encountered, attempting recovery...');
               hlsInstance.startLoad();
               break;
             case Hls.ErrorTypes.MEDIA_ERROR:
-              console.warn('HLS Media error encountered, recovering media...');
               hlsInstance.recoverMediaError();
               break;
             default:
-              console.error('Fatal HLS error:', data);
               setHasError(true);
               setErrorMessage('Live stream currently reconnecting. Please click reload.');
               hlsInstance.destroy();
@@ -70,7 +71,7 @@ export const HlsPlayer = ({
       });
     } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
       // Native Apple HLS (Safari, iOS, Mac)
-      video.src = streamUrl;
+      video.src = resolvedUrl;
       const onLoadedMetadata = () => {
         video.play().then(() => {
           setIsPlaying(true);
@@ -96,7 +97,7 @@ export const HlsPlayer = ({
         hlsRef.current = null;
       }
     };
-  }, [streamUrl]);
+  }, [resolvedUrl]);
 
   // Volume / Mute toggle
   const toggleMute = () => {
@@ -109,15 +110,15 @@ export const HlsPlayer = ({
   // Reload stream
   const reloadStream = () => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !resolvedUrl) return;
     setHasError(false);
     setErrorMessage('');
 
     if (hlsRef.current) {
-      hlsRef.current.loadSource(streamUrl);
+      hlsRef.current.loadSource(resolvedUrl);
       hlsRef.current.attachMedia(video);
     } else {
-      video.src = streamUrl;
+      video.src = resolvedUrl;
       video.load();
     }
   };
@@ -134,7 +135,10 @@ export const HlsPlayer = ({
   };
 
   return (
-    <div className={`relative w-full bg-black rounded-xl overflow-hidden shadow-2xl group ${className}`}>
+    <div
+      onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); return false; }}
+      className={`relative w-full bg-black rounded-xl overflow-hidden shadow-2xl group select-none ${className}`}
+    >
       {/* Video Element */}
       <video
         ref={videoRef}
@@ -143,7 +147,11 @@ export const HlsPlayer = ({
         autoPlay
         muted
         playsInline
-        className="w-full h-full object-contain aspect-video bg-black select-none"
+        controlsList="nodownload noplaybackrate noremoteplayback"
+        disablePictureInPicture={true}
+        disableRemotePlayback={true}
+        onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); return false; }}
+        className="w-full h-full object-contain aspect-video bg-black select-none pointer-events-auto"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onVolumeChange={(e) => setIsMuted(e.currentTarget.muted)}

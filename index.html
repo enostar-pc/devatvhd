@@ -13,6 +13,29 @@
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    /* Immediate Protection: Disables right-click & developer inspect shortcuts */
+    (function () {
+      function blockEvent(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+      document.addEventListener('contextmenu', blockEvent, true);
+      window.addEventListener('contextmenu', blockEvent, true);
+      document.addEventListener('keydown', function (e) {
+        var isCtrl = e.ctrlKey || e.metaKey;
+        var code = e.keyCode || e.which;
+        if (
+          code === 123 || // F12
+          (isCtrl && e.shiftKey && (code === 73 || code === 74 || code === 67 || code === 75 || code === 69)) || // Ctrl+Shift+I/J/C/K/E
+          (isCtrl && (code === 85 || code === 83)) // Ctrl+U/S
+        ) {
+          blockEvent(e);
+        }
+      }, true);
+    })();
+  </script>
 </head>
 
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-500 selection:text-white">

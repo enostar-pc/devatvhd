@@ -1,3 +1,5 @@
+import { getSecureStreamUrl } from '../utils/security';
+
 export const CHANNEL_CONFIG = {
   // Channel Identity
   name: "DEVA TV",
@@ -29,7 +31,10 @@ export const CHANNEL_CONFIG = {
   hlsStream: {
     enabled: true,
     name: "Deva TV HD Direct Live",
-    url: "https://applelive.in/devatv/devatv/index.m3u8"
+    token: "4U3Mt5CelRmbp9id0FmdlR2L2RXY2VGZv4WauUmdpxWZsBHch9yL6MHc0RHa",
+    get url() {
+      return getSecureStreamUrl(this.token);
+    }
   },
   youtubeStream: {
     enabled: true,
