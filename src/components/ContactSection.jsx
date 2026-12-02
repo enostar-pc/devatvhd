@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useChannel } from '../context/ChannelContext';
-import { MapPin, Phone, Mail, Send, Navigation, ExternalLink } from 'lucide-react';
+import { MapPin, Phone, Mail, Send, Navigation, ExternalLink, Instagram, Facebook } from 'lucide-react';
 
 export const ContactSection = () => {
   const { config, showToast } = useChannel();
@@ -182,6 +182,53 @@ export const ContactSection = () => {
                   <Send className="w-4 h-4" /> Send Message
                 </button>
               </form>
+            </div>
+
+            {/* Official Instagram QR & Social Follow Card */}
+            <div className="mt-6 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center gap-5">
+              <a
+                href={config.social.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="w-32 sm:w-36 shrink-0 bg-white p-2 rounded-2xl border border-pink-100 shadow-md hover:scale-105 transition-transform"
+                title="Scan or click to open Deva TV Instagram (@deva_tv_hd)"
+              >
+                <img
+                  src={config.social.instagramQr}
+                  alt="Deva TV HD Instagram QR Code"
+                  className="w-full h-auto rounded-xl block"
+                  loading="lazy"
+                />
+              </a>
+              <div className="text-center sm:text-left flex-1 min-w-0">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">
+                  <Instagram className="w-3.5 h-3.5" /> Official Social Media
+                </span>
+                <h4 className="font-bold text-slate-900 text-base sm:text-lg mt-2 font-heading">
+                  Scan & Follow Deva TV HD
+                </h4>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Scan this QR code with your phone camera to watch reels, daily devotional clips, and feast updates on Instagram & Facebook.
+                </p>
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mt-3">
+                  <a
+                    href={config.social.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 hover:opacity-95 text-white text-xs font-bold shadow-sm transition"
+                  >
+                    <Instagram className="w-3.5 h-3.5" /> {config.social.instagramHandle || '@deva_tv_hd'}
+                  </a>
+                  <a
+                    href={config.social.facebook}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition"
+                  >
+                    <Facebook className="w-3.5 h-3.5" /> Facebook Page
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 

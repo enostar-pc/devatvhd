@@ -115,6 +115,32 @@ export const Footer = () => {
                 <p className="text-xs text-emerald-200 mt-1">{config.contact.email}</p>
               </div>
             </div>
+
+            <a
+              href={config.social.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 p-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 flex items-center gap-3 transition group"
+              title="Scan or open @deva_tv_hd on Instagram"
+            >
+              <div className="w-14 h-14 bg-white rounded-xl p-1 shrink-0 shadow">
+                <img
+                  src={config.social.instagramQr}
+                  alt="Deva TV HD Instagram QR Code"
+                  className="w-full h-full object-contain rounded-lg"
+                  loading="lazy"
+                />
+              </div>
+              <div className="min-w-0">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-pink-300 flex items-center gap-1">
+                  <Instagram className="w-3 h-3" /> Follow on Instagram
+                </span>
+                <p className="text-xs font-bold text-white truncate group-hover:text-[#FFD700] transition mt-0.5">
+                  @deva_tv_hd
+                </p>
+                <p className="text-[10px] text-slate-300 mt-0.5">Scan QR or Tap to Open</p>
+              </div>
+            </a>
           </div>
 
         </div>
