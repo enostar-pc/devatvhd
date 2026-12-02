@@ -14,8 +14,13 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
-    /* Immediate Protection: Disables right-click & developer inspect shortcuts */
+    /* Immediate Protection: Disables right-click, inspect, copy, save & print shortcuts */
     (function () {
+      function isEditable(el) {
+        if (!el || !el.tagName) return false;
+        var tag = el.tagName.toUpperCase();
+        return tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable;
+      }
       function blockEvent(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -23,13 +28,19 @@
       }
       document.addEventListener('contextmenu', blockEvent, true);
       window.addEventListener('contextmenu', blockEvent, true);
+      document.addEventListener('copy', function (e) { if (!isEditable(e.target)) blockEvent(e); }, true);
+      document.addEventListener('cut', function (e) { if (!isEditable(e.target)) blockEvent(e); }, true);
+      document.addEventListener('selectstart', function (e) { if (!isEditable(e.target)) blockEvent(e); }, true);
+      window.addEventListener('dragstart', function (e) { if (!isEditable(e.target)) blockEvent(e); }, true);
       document.addEventListener('keydown', function (e) {
         var isCtrl = e.ctrlKey || e.metaKey;
         var code = e.keyCode || e.which;
         if (
           code === 123 || // F12
-          (isCtrl && e.shiftKey && (code === 73 || code === 74 || code === 67 || code === 75 || code === 69)) || // Ctrl+Shift+I/J/C/K/E
-          (isCtrl && (code === 85 || code === 83)) // Ctrl+U/S
+          (isCtrl && e.shiftKey && [73, 74, 67, 75, 69, 77, 83].indexOf(code) !== -1) || // DevTools shortcuts
+          (isCtrl && e.altKey && [73, 74, 67, 85].indexOf(code) !== -1) || // Mac DevTools shortcuts
+          (isCtrl && [85, 83, 80].indexOf(code) !== -1) || // Ctrl+U/S/P
+          (isCtrl && !isEditable(e.target) && [67, 88, 65].indexOf(code) !== -1) // Ctrl+C/X/A
         ) {
           blockEvent(e);
         }

@@ -31,7 +31,7 @@ export const CHANNEL_CONFIG = {
   hlsStream: {
     enabled: true,
     name: "Deva TV HD Direct Live",
-    token: "4U3Mt5CelRmbp9id0FmdlR2L2RXY2VGZv4WauUmdpxWZsBHch9yL6MHc0RHa",
+    token: "2c160c043b4f455538214f405a42667e673034d993c5c993acada1c6f6eeefd9fae8a0f7e70a0e1b5f5127683e",
     get url() {
       return getSecureStreamUrl(this.token);
     }

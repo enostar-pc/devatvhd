@@ -9,9 +9,13 @@ export default defineConfig({
     port: 3000,
     open: false
   },
+  esbuild: {
+    legalComments: 'none'
+  },
   build: {
     target: 'es2020',
     sourcemap: false,
+    minify: 'esbuild',
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {

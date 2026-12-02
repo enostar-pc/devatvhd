@@ -1,7 +1,8 @@
-import React, { lazy } from 'react';
+import React, { lazy, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ChannelProvider } from './context/ChannelContext';
 import { MainLayout } from './layouts/MainLayout';
+import { isSecurityLocked } from './utils/security';
 
 // Code-split route components for optimized bundle performance
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -16,6 +17,34 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default:
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 
 export const App = () => {
+  const [securityLocked, setSecurityLocked] = useState(() => isSecurityLocked());
+
+  useEffect(() => {
+    const onLockChange = (e) => {
+      setSecurityLocked(Boolean(e?.detail?.locked));
+    };
+    window.addEventListener('devatv:security-lock', onLockChange);
+    return () => window.removeEventListener('devatv:security-lock', onLockChange);
+  }, []);
+
+  if (securityLocked) {
+    return (
+      <div className="min-h-screen bg-[#07112d] text-white flex items-center justify-center p-6 text-center select-none">
+        <div className="max-w-md bg-[#0B1A4A] border border-amber-400/40 rounded-2xl p-8 shadow-2xl">
+          <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-red-500/20 border border-red-400/40 flex items-center justify-center text-2xl">
+            🔒
+          </div>
+          <h1 className="text-xl font-bold font-heading text-amber-300">
+            Protected Broadcast Mode
+          </h1>
+          <p className="text-sm text-slate-300 mt-3 leading-relaxed">
+            Browser Developer Tools / Inspection is disabled on Deva TV to protect live stream feeds and content. Please close Developer Tools to resume viewing.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <ChannelProvider>
       <Router>

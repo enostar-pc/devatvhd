@@ -95,7 +95,7 @@ export const HeroSection = () => {
             {/* Direct HLS Video Player Display */}
             <div className="rounded-xl overflow-hidden bg-black border border-white/10">
               <HlsPlayer
-                streamUrl={config.hlsStream.url}
+                streamUrl={config.hlsStream.token}
                 title={`${config.name} 24x7 Live HD Broadcast`}
               />
             </div>

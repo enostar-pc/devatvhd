@@ -32,6 +32,14 @@ input, textarea, [contenteditable="true"] {
   user-select: text;
 }
 
+/* Block printing / Save-as-PDF page snapshots */
+@media print {
+  html, body {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
 h1, h2, h3, h4, .font-heading {
   font-family: 'Outfit', 'Poppins', sans-serif;
 }

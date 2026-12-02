@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Hls from 'hls.js';
 import { Volume2, VolumeX, RotateCcw, Maximize, AlertCircle } from 'lucide-react';
-import { getSecureStreamUrl } from '../utils/security';
+import { getSecureStreamUrl, isSecurityLocked } from '../utils/security';
 
 export const HlsPlayer = ({
-  streamUrl = '4U3Mt5CelRmbp9id0FmdlR2L2RXY2VGZv4WauUmdpxWZsBHch9yL6MHc0RHa',
+  streamUrl = '2c160c043b4f455538214f405a42667e673034d993c5c993acada1c6f6eeefd9fae8a0f7e70a0e1b5f5127683e',
   title = 'Deva TV 24x7 Live Broadcast',
   className = ''
 }) => {
@@ -14,9 +14,33 @@ export const HlsPlayer = ({
   const [isMuted, setIsMuted] = useState(true);
   const [hasError, setHasError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [locked, setLocked] = useState(() => isSecurityLocked());
 
-  // Resolved in-memory stream URL
-  const resolvedUrl = getSecureStreamUrl(streamUrl);
+  // Listen for runtime DevTools security lock
+  useEffect(() => {
+    const onLockChange = (e) => {
+      const nextLocked = Boolean(e?.detail?.locked);
+      setLocked(nextLocked);
+      if (nextLocked) {
+        if (hlsRef.current) {
+          hlsRef.current.destroy();
+          hlsRef.current = null;
+        }
+        const video = videoRef.current;
+        if (video) {
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+        }
+        setIsPlaying(false);
+      }
+    };
+    window.addEventListener('devatv:security-lock', onLockChange);
+    return () => window.removeEventListener('devatv:security-lock', onLockChange);
+  }, []);
+
+  // Resolved in-memory stream URL (empty while locked)
+  const resolvedUrl = locked ? '' : getSecureStreamUrl(streamUrl);
 
   // Initialize HLS player
   useEffect(() => {
