@@ -75,8 +75,8 @@ export const CHANNEL_CONFIG = {
   // Social Links
   social: {
     youtube: "https://www.youtube.com/@devatvin",
-    facebook: "https://facebook.com/devatvin",
-    instagram: "https://instagram.com/devatvin",
+    facebook: "https://www.facebook.com/devatvhd.in",
+    instagram: "https://www.instagram.com/deva_tv_hd/",
     whatsapp: "https://wa.me/918344468696",
     playStore: "https://play.google.com/store/apps/details?id=com.devatv.app"
   },
