@@ -10,12 +10,12 @@ import { LoadingSpinner } from '../components/LoadingSpinner';
 
 export const MainLayout = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-slate-50 text-slate-800">
       <ScrollToTop />
       <BroadcastTicker />
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full min-w-0">
         <Suspense fallback={<LoadingSpinner />}>
           <Outlet />
         </Suspense>

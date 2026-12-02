@@ -24,27 +24,27 @@ export const PageHeader = ({
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs text-slate-300 mb-4" aria-label="Breadcrumb">
-          <Link to="/" className="hover:text-[#FFD700] transition flex items-center gap-1">
+        <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-slate-300 mb-4" aria-label="Breadcrumb">
+          <Link to="/" className="hover:text-[#FFD700] transition flex items-center gap-1 shrink-0">
             <Home className="w-3.5 h-3.5" />
             <span>Home</span>
           </Link>
-          <ChevronRight className="w-3 h-3 text-slate-400" />
-          <span className="text-[#FFD700] font-semibold">{breadcrumbCurrent || title}</span>
+          <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />
+          <span className="text-[#FFD700] font-semibold break-words">{breadcrumbCurrent || title}</span>
         </nav>
 
         {/* Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-[#FFD700]/30 text-xs font-bold text-[#FFD700] tracking-wider uppercase mb-3 shadow-sm">
-          <Sparkles className="w-3 h-3 text-[#FFD700]" />
-          <span>{badge}</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-[#FFD700]/30 text-[11px] sm:text-xs font-bold text-[#FFD700] tracking-wider uppercase mb-3 shadow-sm max-w-full">
+          <Sparkles className="w-3 h-3 text-[#FFD700] shrink-0" />
+          <span className="truncate">{badge}</span>
         </div>
 
         {/* Titles */}
         <div className="max-w-3xl">
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white leading-tight break-words">
             {title}
             {tamilTitle && (
-              <span className="block text-lg sm:text-2xl lg:text-3xl font-bold text-[#FFD700] font-sans mt-1.5 drop-shadow-sm">
+              <span className="block text-base sm:text-2xl lg:text-3xl font-bold text-[#FFD700] font-sans mt-1.5 drop-shadow-sm break-words">
                 {tamilTitle}
               </span>
             )}
