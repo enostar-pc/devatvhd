@@ -19,6 +19,22 @@ const isEditableTarget = (target) => {
   return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable;
 };
 
+// Encodes plain stream URL into salted XOR hex token
+export const encodeStreamUrl = (plainUrl) => {
+  if (!plainUrl) return '';
+  try {
+    let out = '';
+    for (let i = 0; i < plainUrl.length; i += 1) {
+      const byte = plainUrl.charCodeAt(i);
+      const keyByte = _k[i % _k.length];
+      out += (byte ^ keyByte ^ ((i * 7) & 0xff)).toString(16).padStart(2, '0');
+    }
+    return out;
+  } catch {
+    return '';
+  }
+};
+
 // Decodes salted XOR hex token in memory without storing plain-text stream URLs
 export const getSecureStreamUrl = (token) => {
   if (!token || _securityLocked) return '';

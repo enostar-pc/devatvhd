@@ -148,12 +148,14 @@ export const Footer = () => {
         {/* Bottom */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 gap-4">
           <p>&copy; 2026 {config.name} Broadcasting Trust. All rights reserved.</p>
-          <div className="flex items-center gap-4 text-slate-300">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-slate-300">
             <Link to="/about" className="hover:text-[#FFD700]">Privacy Policy</Link>
             <span>•</span>
             <Link to="/about" className="hover:text-[#FFD700]">Terms of Broadcast</Link>
             <span>•</span>
             <Link to="/contact" className="hover:text-[#FFD700]">Studio Locations</Link>
+            <span>•</span>
+            <Link to="/admin" className="hover:text-[#FFD700]">Admin</Link>
           </div>
         </div>
 

@@ -8,3 +8,4 @@ export { DthPage } from './DthPage';
 export { DonatePage } from './DonatePage';
 export { AboutPage } from './AboutPage';
 export { ContactPage } from './ContactPage';
+export { AdminPage } from './AdminPage';

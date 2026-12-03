@@ -1,12 +1,31 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
-import { CHANNEL_CONFIG } from '../config/channelConfig';
+import defaultSiteData from '../config/siteData.json';
+import { buildChannelConfig } from '../config/channelConfig';
 import defaultYoutubeData from '../config/youtubeVideos.json';
 
+const ADMIN_DRAFT_KEY = 'devatv_admin_draft';
 const ChannelContext = createContext(null);
+
+const readLocalDraft = () => {
+  try {
+    const raw = localStorage.getItem(ADMIN_DRAFT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && parsed.name ? parsed : null;
+  } catch {
+    return null;
+  }
+};
 
 export const ChannelProvider = ({ children }) => {
   const [bookingService, setBookingService] = useState(null);
   const [toasts, setToasts] = useState([]);
+
+  // Editable Website Configuration State (Bundled defaults -> Live /api/config -> Admin Draft Preview)
+  const [rawSiteData, setRawSiteData] = useState(() => readLocalDraft() || defaultSiteData);
+  const [isDraftMode, setIsDraftMode] = useState(() => Boolean(readLocalDraft()));
+
+  const config = useMemo(() => buildChannelConfig(rawSiteData), [rawSiteData]);
 
   // YouTube Auto-Sync State with LocalStorage caching
   const [youtubeVideos, setYoutubeVideos] = useState(() => {
@@ -16,8 +35,8 @@ export const ChannelProvider = ({ children }) => {
         const parsed = JSON.parse(cached);
         if (parsed?.videos?.length) return parsed.videos;
       }
-    } catch (e) {
-      console.warn('Could not read YouTube cache from localStorage:', e);
+    } catch {
+      // Ignore cache read error
     }
     return defaultYoutubeData.videos || [];
   });
@@ -32,9 +51,33 @@ export const ChannelProvider = ({ children }) => {
           return new Date(parsed.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         }
       }
-    } catch {}
+    } catch {
+      // Ignore cache timestamp error
+    }
     return 'Just now';
   });
+
+  // Load live published config from Vercel API (unless admin has an active local draft preview)
+  const fetchLiveConfig = useCallback(async (forceApply = false) => {
+    try {
+      const res = await fetch('/api/config', { signal: AbortSignal.timeout(5000) });
+      if (!res.ok) return null;
+      const json = await res.json();
+      if (json?.ok && json?.data) {
+        if (forceApply || !readLocalDraft()) {
+          setRawSiteData(json.data);
+        }
+        return json.data;
+      }
+    } catch {
+      // Fallback to bundled siteData.json when offline or in local Vite dev
+    }
+    return null;
+  }, []);
+
+  useEffect(() => {
+    fetchLiveConfig(false);
+  }, [fetchLiveConfig]);
 
   // Calculate current active broadcast or newest live video with useMemo
   const activeLiveVideo = useMemo(() => {
@@ -57,6 +100,55 @@ export const ChannelProvider = ({ children }) => {
     }, 4000);
   }, []);
 
+  // Admin CMS actions
+  const saveAdminDraft = useCallback((nextData) => {
+    try {
+      localStorage.setItem(ADMIN_DRAFT_KEY, JSON.stringify(nextData));
+      setRawSiteData(nextData);
+      setIsDraftMode(true);
+      showToast('Draft saved locally for instant preview across all pages.', 'success');
+    } catch {
+      showToast('Unable to save local draft in browser storage.', 'error');
+    }
+  }, [showToast]);
+
+  const discardAdminDraft = useCallback(async () => {
+    try {
+      localStorage.removeItem(ADMIN_DRAFT_KEY);
+    } catch {
+      // Ignore storage error
+    }
+    setIsDraftMode(false);
+    const live = await fetchLiveConfig(true);
+    if (!live) {
+      setRawSiteData(defaultSiteData);
+    }
+    showToast('Draft discarded. Restored live website data.', 'info');
+  }, [fetchLiveConfig, showToast]);
+
+  const publishSiteData = useCallback(async (nextData) => {
+    const res = await fetch('/api/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: nextData })
+    });
+
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(json?.error || `Publish failed (${res.status})`);
+    }
+
+    try {
+      localStorage.removeItem(ADMIN_DRAFT_KEY);
+    } catch {
+      // Ignore
+    }
+    setRawSiteData(nextData);
+    setIsDraftMode(false);
+    showToast('Published live! Website updates will sync globally in ~30 seconds.', 'success');
+    return json;
+  }, [showToast]);
+
   // Helper to parse XML Atom feed if using a raw CORS proxy
   const parseYouTubeXml = useCallback((xmlString) => {
     try {
@@ -72,7 +164,7 @@ export const ChannelProvider = ({ children }) => {
         if (vidId && title) {
           parsed.push({
             id: vidId,
-            title: title,
+            title,
             url: `https://www.youtube.com/watch?v=${vidId}`,
             embedUrl: `https://www.youtube-nocookie.com/embed/${vidId}`,
             thumbnail: `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
@@ -82,8 +174,7 @@ export const ChannelProvider = ({ children }) => {
         }
       });
       return parsed;
-    } catch (e) {
-      console.warn('XML parse error:', e);
+    } catch {
       return [];
     }
   }, []);
@@ -91,12 +182,11 @@ export const ChannelProvider = ({ children }) => {
   // Real-Time YouTube Synchronization with multi-source fallback
   const syncYouTube = useCallback(async (isManual = false) => {
     setIsSyncingYouTube(true);
-    const channelId = CHANNEL_CONFIG.youtubeStream.channelId;
+    const channelId = config.youtubeStream.channelId;
     const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
 
     let fetched = false;
 
-    // Strategy 1: RSS2JSON API (fast, clean, JSON output)
     try {
       const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, {
         signal: AbortSignal.timeout(6000)
@@ -130,11 +220,10 @@ export const ChannelProvider = ({ children }) => {
           }
         }
       }
-    } catch (e) {
-      console.warn('RSS2JSON strategy bypassed:', e.message);
+    } catch {
+      // Fallback to next proxy
     }
 
-    // Strategy 2: AllOrigins proxy fallback
     if (!fetched) {
       try {
         const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`, {
@@ -155,20 +244,17 @@ export const ChannelProvider = ({ children }) => {
             if (isManual) showToast(`Synced ${parsed.length} videos from @devatvin via proxy!`, 'success');
           }
         }
-      } catch (e) {
-        console.warn('AllOrigins proxy bypassed:', e.message);
+      } catch {
+        // Fallback to bundled JSON
       }
     }
 
-    // Strategy 3: Local bundled JSON fallback
-    if (!fetched) {
-      if (isManual) {
-        showToast('Up-to-date with latest @devatvin schedule.', 'info');
-      }
+    if (!fetched && isManual) {
+      showToast('Up-to-date with latest @devatvin schedule.', 'info');
     }
 
     setIsSyncingYouTube(false);
-  }, [parseYouTubeXml, showToast]);
+  }, [config.youtubeStream.channelId, parseYouTubeXml, showToast]);
 
   // Initial sync & silent 3-minute polling loop
   useEffect(() => {
@@ -183,17 +269,22 @@ export const ChannelProvider = ({ children }) => {
 
   // Service Booking Handlers
   const openBooking = useCallback((serviceId) => {
-    const svc = CHANNEL_CONFIG.services.find((s) => s.id === serviceId) || CHANNEL_CONFIG.services[0];
+    const svc = config.services.find((s) => s.id === serviceId) || config.services[0];
     setBookingService(svc);
-  }, []);
+  }, [config.services]);
 
   const closeBooking = useCallback(() => {
     setBookingService(null);
   }, []);
 
-  // Memoize the entire context value to prevent unneeded consumer renders
   const contextValue = useMemo(() => ({
-    config: CHANNEL_CONFIG,
+    config,
+    rawSiteData,
+    isDraftMode,
+    saveAdminDraft,
+    discardAdminDraft,
+    publishSiteData,
+    fetchLiveConfig,
     bookingService,
     openBooking,
     closeBooking,
@@ -205,6 +296,13 @@ export const ChannelProvider = ({ children }) => {
     lastSyncTime,
     syncYouTube
   }), [
+    config,
+    rawSiteData,
+    isDraftMode,
+    saveAdminDraft,
+    discardAdminDraft,
+    publishSiteData,
+    fetchLiveConfig,
     bookingService,
     openBooking,
     closeBooking,

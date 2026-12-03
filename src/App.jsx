@@ -16,6 +16,7 @@ const DthPage = lazy(() => import('./pages/DthPage').then((m) => ({ default: m.D
 const DonatePage = lazy(() => import('./pages/DonatePage').then((m) => ({ default: m.DonatePage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 
 export const App = () => {
   const [securityLocked, setSecurityLocked] = useState(() => isSecurityLocked());
@@ -61,6 +62,7 @@ export const App = () => {
             <Route path="donate" element={<DonatePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
+            <Route path="admin" element={<AdminPage />} />
             <Route path="*" element={<HomePage />} />
           </Route>
         </Routes>
