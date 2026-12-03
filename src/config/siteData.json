@@ -2,7 +2,7 @@
   "name": "DEVA TV",
   "channelFullName": "Deva TV HD - St. Devasahayam Television",
   "tagline": "Voice of Faith, Light of Hope",
-  "tamilTagline": "அருள் தரும் தேவ குரல் | புனித தேவசகாயம் தொலைக்காட்சி",
+  "tamilTagline": "புனித தேவசகாயம் தொலைக்காட்சி",
   "shortDesc": "Deva TV is a 24x7 Christian Devotional & Cultural Television Channel broadcasting Live from Kanyakumari to homes worldwide.",
   "tickerAnnouncement": "Holy Masses: 07:00 AM (Arul Thedal), 12:00 PM (KC Trichy), 08:00 PM (Vailankanni) | Daily Rosary: 06:10 AM & 06:00 PM | Bible Movies: 02:00 PM & 10:10 PM | St. George Kurusady, Elanthavilai",
   "animatedLogo": {
@@ -77,30 +77,207 @@
     "qrNote": "Scan with any UPI app (GPay, PhonePe, Paytm, BHIM to 8344468696)"
   },
   "dthPlatforms": [
-    { "name": "Deva TV HD App", "channelNo": "(24x7)", "quality": "Full HD", "icon": "Tv" },
-    { "name": "YouTube Live", "channelNo": "@devatvin (24x7)", "quality": "1080p 60fps", "icon": "Wifi" },
-    { "name": "TAC TV", "channelNo": "Deva TV Channel", "quality": "Full HD", "icon": "Wifi" },
-    { "name": "Kanyakumari Local Cable", "channelNo": "Channel 108", "quality": "Digital", "icon": "Cast" },
-    { "name": "TCCL / SCV Cable", "channelNo": "Channel 244", "quality": "Digital", "icon": "Cast" },
-    { "name": "Siti Cable", "channelNo": "Channel 198", "quality": "Digital", "icon": "Cast" }
+    {
+      "name": "Deva TV HD App",
+      "channelNo": "(24x7)",
+      "quality": "Full HD",
+      "icon": "Tv"
+    },
+    {
+      "name": "YouTube Live",
+      "channelNo": "@devatvin (24x7)",
+      "quality": "1080p 60fps",
+      "icon": "Wifi"
+    },
+    {
+      "name": "TAC TV",
+      "channelNo": "Deva TV Channel",
+      "quality": "Full HD",
+      "icon": "Wifi"
+    },
+    {
+      "name": "Kanyakumari Local Cable",
+      "channelNo": "Channel 108",
+      "quality": "Digital",
+      "icon": "Cast"
+    },
+    {
+      "name": "TCCL / SCV Cable",
+      "channelNo": "Channel 244",
+      "quality": "Digital",
+      "icon": "Cast"
+    },
+    {
+      "name": "Siti Cable",
+      "channelNo": "Channel 198",
+      "quality": "Digital",
+      "icon": "Cast"
+    }
   ],
   "schedule": [
-    { "id": 1, "time": "05:00 AM", "title": "Suprabadam", "tamilTitle": "காலை சுப்ரபாதம் & திருப்பள்ளி எழுச்சி", "category": "Prayer", "host": "Deva TV", "duration": "60 min", "image": "/images/schedule/suprabadam.jpg" },
-    { "id": 2, "time": "06:00 AM", "title": "Morning Prayer by Father", "tamilTitle": "தந்தை வழங்கும் விடியல் ஆசீர்வாத ஜெபம்", "category": "Prayer", "host": "Priest / Father", "duration": "10 min", "image": "/images/schedule/morning-prayer.jpg" },
-    { "id": 3, "time": "06:10 AM", "title": "Daily Rosary", "tamilTitle": "தினசரி காலை ஜெபமாலை மன்றாட்டு", "category": "Prayer", "host": "Deva TV Intercessors", "duration": "50 min", "image": "/images/rosary-sponsorship.png" },
-    { "id": 4, "time": "07:00 AM", "title": "Arul Thedal Holy Mass", "tamilTitle": "அருள் தேடல் திருப்பலி நேரலை", "category": "Holy Mass", "host": "Celebrant Priest", "duration": "60 min", "isLive": true, "image": "/images/church-festival-live.jpg" },
-    { "id": 5, "time": "08:00 AM", "title": "Saints History", "tamilTitle": "புனிதர்கள் வரலாறு (புனித தேவசகாயம் & திருச்சபை புனிதர்கள்)", "category": "Saints", "host": "Deva TV Media", "duration": "180 min", "image": "/images/saint-devasahayam.jpg" },
-    { "id": 6, "time": "11:00 AM", "title": "Yesuvai Kanbom Program", "tamilTitle": "இயேசுவைக் காண்போம் நற்செய்தி நிகழ்ச்சி", "category": "Teachings", "host": "Bro. Yesudas", "duration": "60 min", "image": "/images/schedule/yesuvai-kanbom.jpg" },
-    { "id": 7, "time": "12:00 PM", "title": "KC Trichy Holy Mass", "tamilTitle": "திருச்சி KC நண்பகல் திருப்பலி நேரலை", "category": "Holy Mass", "host": "KC Trichy Celebrants", "duration": "120 min", "isLive": true, "image": "/images/schedule/trichy-mass.jpg" },
-    { "id": 8, "time": "02:00 PM", "title": "Bible Movies", "tamilTitle": "விவிலியத் திரைப்படங்கள் (காவிய சினிமா)", "category": "Movies", "host": "Deva TV Cinema Desk", "duration": "210 min", "image": "/images/schedule/bible-movies.jpg" },
-    { "id": 9, "time": "05:30 PM", "title": "Children's Time", "tamilTitle": "சிறுவர் நேரம் (விவிலியக் கதைகள் & பாடல்கள்)", "category": "Kids", "host": "Children Ministry", "duration": "30 min", "image": "/images/schedule/children-time.jpg" },
-    { "id": 10, "time": "06:00 PM", "title": "Evening Rosary", "tamilTitle": "மாலை ஜெபமாலை மன்றாட்டு", "category": "Prayer", "host": "St. George Kurusady", "duration": "60 min", "image": "/images/schedule/evening-rosary.jpg" },
-    { "id": 11, "time": "07:00 PM", "title": "Saints History", "tamilTitle": "புனிதர்களின் வரலாறு & திருத்தூதர் பணி", "category": "Saints", "host": "Deva TV Media", "duration": "60 min", "image": "/images/schedule/saints-history.jpg" },
-    { "id": 12, "time": "08:00 PM", "title": "Vailankanni Holy Mass", "tamilTitle": "வேளாங்கண்ணி பேராலய மாலை திருப்பலி நேரலை", "category": "Holy Mass", "host": "Vailankanni Shrine Priests", "duration": "60 min", "isLive": true, "image": "/images/schedule/vailankanni-mass.jpg" },
-    { "id": 13, "time": "09:00 PM", "title": "Malayalam Devotional Songs", "tamilTitle": "மலையாள பக்தி கீதங்கள் (Malayalam Devotional Songs)", "category": "Music", "host": "Deva TV Choir", "duration": "30 min", "image": "/images/schedule/malayalam-songs.jpg" },
-    { "id": 14, "time": "09:30 PM", "title": "Eucharistic Adoration", "tamilTitle": "நற்கருணை ஆராதனை & ஆசீர்வாதம்", "category": "Prayer", "host": "Adoration Fathers", "duration": "30 min", "image": "/images/schedule/eucharistic-adoration.jpg" },
-    { "id": 15, "time": "10:00 PM", "title": "Night Prayer by Fathers", "tamilTitle": "தந்தையர் வழங்கும் இரவு ஜெபம் & நிறைவு ஆசீர்வாதம்", "category": "Prayer", "host": "Deva TV Fathers", "duration": "10 min", "image": "/images/schedule/night-prayer.jpg" },
-    { "id": 16, "time": "10:10 PM", "title": "Bible Night Movie", "tamilTitle": "இரவு விவிலியக் காவியத் திரைப்படம்", "category": "Movies", "host": "Deva TV Media", "duration": "120 min", "image": "/images/schedule/bible-night-movie.jpg" }
+    {
+      "id": 1,
+      "time": "05:00 AM",
+      "title": "Suprabadam",
+      "tamilTitle": "காலை சுப்ரபாதம் & திருப்பள்ளி எழுச்சி",
+      "category": "Prayer",
+      "host": "Deva TV",
+      "duration": "60 min",
+      "image": "/images/schedule/suprabadam.jpg"
+    },
+    {
+      "id": 2,
+      "time": "06:00 AM",
+      "title": "Morning Prayer by Father",
+      "tamilTitle": "தந்தை வழங்கும் விடியல் ஆசீர்வாத ஜெபம்",
+      "category": "Prayer",
+      "host": "Priest / Father",
+      "duration": "10 min",
+      "image": "/images/schedule/morning-prayer.jpg"
+    },
+    {
+      "id": 3,
+      "time": "06:10 AM",
+      "title": "Daily Rosary",
+      "tamilTitle": "தினசரி காலை ஜெபமாலை மன்றாட்டு",
+      "category": "Prayer",
+      "host": "Deva TV Intercessors",
+      "duration": "50 min",
+      "image": "/images/rosary-sponsorship.png"
+    },
+    {
+      "id": 4,
+      "time": "07:00 AM",
+      "title": "Arul Thedal Holy Mass",
+      "tamilTitle": "அருள் தேடல் திருப்பலி நேரலை",
+      "category": "Holy Mass",
+      "host": "Celebrant Priest",
+      "duration": "60 min",
+      "isLive": true,
+      "image": "/images/church-festival-live.jpg"
+    },
+    {
+      "id": 5,
+      "time": "08:00 AM",
+      "title": "Saints History",
+      "tamilTitle": "புனிதர்கள் வரலாறு (புனித தேவசகாயம் & திருச்சபை புனிதர்கள்)",
+      "category": "Saints",
+      "host": "Deva TV Media",
+      "duration": "180 min",
+      "image": "/images/saint-devasahayam.jpg"
+    },
+    {
+      "id": 6,
+      "time": "11:00 AM",
+      "title": "Yesuvai Kanbom Program",
+      "tamilTitle": "இயேசுவைக் காண்போம் நற்செய்தி நிகழ்ச்சி",
+      "category": "Teachings",
+      "host": "Bro. Yesudas",
+      "duration": "60 min",
+      "image": "/images/schedule/yesuvai-kanbom.jpg"
+    },
+    {
+      "id": 7,
+      "time": "12:00 PM",
+      "title": "KC Trichy Holy Mass",
+      "tamilTitle": "திருச்சி KC நண்பகல் திருப்பலி நேரலை",
+      "category": "Holy Mass",
+      "host": "KC Trichy Celebrants",
+      "duration": "120 min",
+      "isLive": true,
+      "image": "/images/schedule/trichy-mass.jpg"
+    },
+    {
+      "id": 8,
+      "time": "02:00 PM",
+      "title": "Bible Movies",
+      "tamilTitle": "விவிலியத் திரைப்படங்கள் (காவிய சினிமா)",
+      "category": "Movies",
+      "host": "Deva TV Cinema Desk",
+      "duration": "210 min",
+      "image": "/images/schedule/bible-movies.jpg"
+    },
+    {
+      "id": 9,
+      "time": "05:30 PM",
+      "title": "Children's Time",
+      "tamilTitle": "சிறுவர் நேரம் (விவிலியக் கதைகள் & பாடல்கள்)",
+      "category": "Kids",
+      "host": "Children Ministry",
+      "duration": "30 min",
+      "image": "/images/schedule/children-time.jpg"
+    },
+    {
+      "id": 10,
+      "time": "06:00 PM",
+      "title": "Evening Rosary",
+      "tamilTitle": "மாலை ஜெபமாலை மன்றாட்டு",
+      "category": "Prayer",
+      "host": "St. George Kurusady",
+      "duration": "60 min",
+      "image": "/images/schedule/evening-rosary.jpg"
+    },
+    {
+      "id": 11,
+      "time": "07:00 PM",
+      "title": "Saints History",
+      "tamilTitle": "புனிதர்களின் வரலாறு & திருத்தூதர் பணி",
+      "category": "Saints",
+      "host": "Deva TV Media",
+      "duration": "60 min",
+      "image": "/images/schedule/saints-history.jpg"
+    },
+    {
+      "id": 12,
+      "time": "08:00 PM",
+      "title": "Vailankanni Holy Mass",
+      "tamilTitle": "வேளாங்கண்ணி பேராலய மாலை திருப்பலி நேரலை",
+      "category": "Holy Mass",
+      "host": "Vailankanni Shrine Priests",
+      "duration": "60 min",
+      "isLive": true,
+      "image": "/images/schedule/vailankanni-mass.jpg"
+    },
+    {
+      "id": 13,
+      "time": "09:00 PM",
+      "title": "Malayalam Devotional Songs",
+      "tamilTitle": "மலையாள பக்தி கீதங்கள் (Malayalam Devotional Songs)",
+      "category": "Music",
+      "host": "Deva TV Choir",
+      "duration": "30 min",
+      "image": "/images/schedule/malayalam-songs.jpg"
+    },
+    {
+      "id": 14,
+      "time": "09:30 PM",
+      "title": "Eucharistic Adoration",
+      "tamilTitle": "நற்கருணை ஆராதனை & ஆசீர்வாதம்",
+      "category": "Prayer",
+      "host": "Adoration Fathers",
+      "duration": "30 min",
+      "image": "/images/schedule/eucharistic-adoration.jpg"
+    },
+    {
+      "id": 15,
+      "time": "10:00 PM",
+      "title": "Night Prayer by Fathers",
+      "tamilTitle": "தந்தையர் வழங்கும் இரவு ஜெபம் & நிறைவு ஆசீர்வாதம்",
+      "category": "Prayer",
+      "host": "Deva TV Fathers",
+      "duration": "10 min",
+      "image": "/images/schedule/night-prayer.jpg"
+    },
+    {
+      "id": 16,
+      "time": "10:10 PM",
+      "title": "Bible Night Movie",
+      "tamilTitle": "இரவு விவிலியக் காவியத் திரைப்படம்",
+      "category": "Movies",
+      "host": "Deva TV Media",
+      "duration": "120 min",
+      "image": "/images/schedule/bible-night-movie.jpg"
+    }
   ],
   "services": [
     {
@@ -222,7 +399,7 @@
       "price": 450,
       "category": "Bibles & Books",
       "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=500&q=80",
-      "rating": 5.0,
+      "rating": 5,
       "inStock": true
     },
     {
@@ -232,7 +409,7 @@
       "price": 490,
       "category": "Frames & Statues",
       "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=500&q=80",
-      "rating": 5.0,
+      "rating": 5,
       "inStock": true
     },
     {
