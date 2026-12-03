@@ -68,13 +68,13 @@
     "playStore": "https://play.google.com/store/apps/details?id=com.appletech.at.devatv&pcampaignid=web_share"
   },
   "donation": {
-    "trustName": "DEVA TV BROADCASTING",
+    "trustName": "DEVA TV",
     "bankName": "State Bank of India",
     "branch": "Thickanamcode / Neyyoor Branch, Kanyakumari",
     "accountNumber": "",
     "ifscCode": "",
-    "upiId": "8344468696@upi",
-    "qrNote": "Scan with any UPI app (GPay, PhonePe, Paytm, BHIM to 8344468696)"
+    "upiId": "6379488536",
+    "qrNote": "Scan with any UPI app (GPay, PhonePe, Paytm, BHIM to 6379488536)"
   },
   "dthPlatforms": [
     {
