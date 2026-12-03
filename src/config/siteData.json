@@ -84,33 +84,39 @@
       "icon": "Tv"
     },
     {
-      "name": "YouTube Live",
-      "channelNo": "@devatvin (24x7)",
-      "quality": "1080p 60fps",
-      "icon": "Wifi"
+      "name": "TCCL set of box ",
+      "channelNo": "Channel 776",
+      "quality": "Digital",
+      "icon": "Cast"
     },
     {
-      "name": "TAC TV",
-      "channelNo": "Deva TV Channel",
+      "name": "SCV set of box ",
+      "channelNo": "Channel 223 / 215",
+      "quality": "Digital",
+      "icon": "Cast"
+    },
+    {
+      "name": "TACTV set of box ",
+      "channelNo": "Channel 64",
+      "quality": "Digital",
+      "icon": "Cast"
+    },
+    {
+      "name": "VK Digital set of box ",
+      "channelNo": "Channel 129 / 137",
+      "quality": "Digital",
+      "icon": "Cast"
+    },
+    {
+      "name": "JACK set of box ",
+      "channelNo": "Channel 129 / 138",
+      "quality": "Digital",
+      "icon": "Cast"
+    },
+    {
+      "name": "AJK  set of box ",
+      "channelNo": "Channel 156",
       "quality": "Full HD",
-      "icon": "Wifi"
-    },
-    {
-      "name": "Kanyakumari Local Cable",
-      "channelNo": "Channel 108",
-      "quality": "Digital",
-      "icon": "Cast"
-    },
-    {
-      "name": "TCCL / SCV Cable",
-      "channelNo": "Channel 244",
-      "quality": "Digital",
-      "icon": "Cast"
-    },
-    {
-      "name": "Siti Cable",
-      "channelNo": "Channel 198",
-      "quality": "Digital",
       "icon": "Cast"
     }
   ],
