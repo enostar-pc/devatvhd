@@ -37,8 +37,8 @@ export const PrayerRequestSection = () => {
           
           {/* Left Info */}
           <div className="lg:col-span-5 space-y-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#FFD700] bg-[#FFD700]/20 px-3.5 py-1 rounded-full border border-[#FFD700]/40 shadow-sm flex items-center gap-1.5 w-fit">
-              <span>✨</span> Pastoral Intercession Ministry
+            <span className="text-xs font-bold uppercase tracking-widest text-[#FFD700] bg-[#FFD700]/20 px-3.5 py-1 rounded-full border border-[#FFD700]/40 shadow-sm inline-flex items-center gap-1.5 w-fit">
+              Pastoral Intercession Ministry
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-white">
               Send Your Prayer Intentions

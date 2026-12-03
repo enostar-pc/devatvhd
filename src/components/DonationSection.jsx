@@ -96,8 +96,8 @@ export const DonationSection = () => {
                 <div className="gold-lights-overlay"></div>
 
                 <div className="relative z-10">
-                  <span className="text-[11px] uppercase tracking-widest font-black text-[#FFD700] flex items-center justify-center gap-1">
-                    <span>✨</span> Instant UPI Donation
+                  <span className="text-[11px] uppercase tracking-widest font-black text-[#FFD700] flex items-center justify-center gap-1.5">
+                    Instant UPI Donation
                   </span>
                   <h3 className="font-bold text-xl mt-1 text-white">Scan & Pay via any UPI App</h3>
                   

@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ChannelProvider } from './context/ChannelContext';
 import { MainLayout } from './layouts/MainLayout';
 import { isSecurityLocked } from './utils/security';
+import { Lock } from 'lucide-react';
 
 // Code-split route components for optimized bundle performance
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -31,8 +32,8 @@ export const App = () => {
     return (
       <div className="min-h-screen bg-[#07112d] text-white flex items-center justify-center p-6 text-center select-none">
         <div className="max-w-md bg-[#0B1A4A] border border-amber-400/40 rounded-2xl p-8 shadow-2xl">
-          <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-red-500/20 border border-red-400/40 flex items-center justify-center text-2xl">
-            🔒
+          <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-red-500/20 border border-red-400/40 flex items-center justify-center">
+            <Lock className="w-6 h-6 text-red-400" />
           </div>
           <h1 className="text-xl font-bold font-heading text-amber-300">
             Protected Broadcast Mode

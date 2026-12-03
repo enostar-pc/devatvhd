@@ -56,7 +56,7 @@ export const ShowsSection = () => {
         <div className="flex flex-wrap items-center gap-2 mb-8">
           {[
             { label: 'All YouTube Videos', val: 'all' },
-            { label: '🔴 Live Broadcasts', val: 'live' },
+            { label: 'Live Broadcasts', val: 'live' },
             { label: 'Holy Mass (திருப்பலி)', val: 'mass' },
             { label: 'Parish Feasts & Events', val: 'feast' },
             { label: 'Pastoral Messages (மறையுரை)', val: 'message' }

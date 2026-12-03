@@ -23,7 +23,7 @@ export const BroadcastTicker = () => {
       {/* Marquee Ticker (Single continuous horizontal line) */}
       <div className="overflow-hidden flex-1 min-w-0 relative pl-2.5 sm:pl-3.5 z-10 whitespace-nowrap">
         <div className="ticker-content inline-block whitespace-nowrap tracking-wide text-slate-100 font-medium text-[10px] sm:text-xs">
-          ✨ <strong className="text-[#FFD700]">DEVA TV 24x7 BROADCAST</strong> | Today: {todayStr} | Prayer Hotline: <span className="text-[#FFD700] font-bold">{config.contact.phone1}</span> | Holy Masses: 07:00 AM (Arul Thedal), 12:00 PM (KC Trichy), 08:00 PM (Vailankanni) | Daily Rosary: 06:10 AM & 06:00 PM | Bible Movies: 02:00 PM & 10:10 PM | St. George Kurusady, Elanthavilai
+          <strong className="text-[#FFD700]">DEVA TV 24x7 BROADCAST</strong> | Today: {todayStr} | Prayer Hotline: <span className="text-[#FFD700] font-bold">{config.contact.phone1}</span> | Holy Masses: 07:00 AM (Arul Thedal), 12:00 PM (KC Trichy), 08:00 PM (Vailankanni) | Daily Rosary: 06:10 AM & 06:00 PM | Bible Movies: 02:00 PM & 10:10 PM | St. George Kurusady, Elanthavilai
         </div>
       </div>
 

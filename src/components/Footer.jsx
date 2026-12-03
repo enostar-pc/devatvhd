@@ -70,8 +70,8 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold text-[#FFD700] text-sm uppercase tracking-wider mb-4 font-heading flex items-center gap-1.5">
-              <span>✨</span> Quick Navigation
+            <h4 className="font-bold text-[#FFD700] text-sm uppercase tracking-wider mb-4 font-heading">
+              Quick Navigation
             </h4>
             <ul className="space-y-2 text-xs">
               <li><Link to="/live-tv" className="hover:text-[#FFD700] transition">24x7 Live Stream</Link></li>
@@ -85,8 +85,8 @@ export const Footer = () => {
 
           {/* Sacred Services */}
           <div>
-            <h4 className="font-bold text-[#FFD700] text-sm uppercase tracking-wider mb-4 font-heading flex items-center gap-1.5">
-              <span>✨</span> Sacred Services
+            <h4 className="font-bold text-[#FFD700] text-sm uppercase tracking-wider mb-4 font-heading">
+              Sacred Services
             </h4>
             <ul className="space-y-2 text-xs">
               <li><Link to="/services" className="hover:text-[#FFD700] transition">Church Feast Live Telecast</Link></li>
@@ -100,8 +100,8 @@ export const Footer = () => {
 
           {/* 24x7 Prayer Desk (Forest Green to Emerald with Gold Lights) */}
           <div>
-            <h4 className="font-bold text-[#FFD700] text-sm uppercase tracking-wider mb-4 font-heading flex items-center gap-1.5">
-              <span>✨</span> 24x7 Prayer Desk
+            <h4 className="font-bold text-[#FFD700] text-sm uppercase tracking-wider mb-4 font-heading">
+              24x7 Prayer Desk
             </h4>
             <p className="text-xs text-slate-200 mb-3">Call our intercessory team anytime for urgent prayers and blessings.</p>
             

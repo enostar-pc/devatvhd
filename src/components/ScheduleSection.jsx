@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useChannel } from '../context/ChannelContext';
-import { Bell, ArrowRight, UserCircle, CalendarX } from 'lucide-react';
+import { Bell, ArrowRight, UserCircle, CalendarX, Tv } from 'lucide-react';
 
 export const ScheduleSection = () => {
   const { config, showToast } = useChannel();
@@ -20,7 +20,7 @@ export const ScheduleSection = () => {
         
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-xs font-bold uppercase tracking-widest text-[#FFD700] bg-gradient-to-r from-[#0B1A4A] to-[#1B3A8C] px-3.5 py-1 rounded-full shadow-sm border border-[#FFD700]/30 inline-flex items-center gap-1.5">
-            <span>✨</span> Electronic Program Guide (EPG)
+            <Tv className="w-3.5 h-3.5 text-[#FFD700]" /> Electronic Program Guide (EPG)
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 font-heading">
             Daily Broadcast Schedule

@@ -94,8 +94,9 @@ export const AboutSection = () => {
 
             {/* Bottom quick navigation bar */}
             <div className="bg-gradient-to-r from-[#0B1A4A] to-[#1B3A8C] p-3 text-white flex items-center justify-between text-xs px-4">
-              <span className="text-slate-200 truncate pr-2">
-                📍 Near St. George's Kurusady, Thickanamcode, Neyyoor
+              <span className="text-slate-200 truncate pr-2 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                <span className="truncate">Near St. George's Kurusady, Thickanamcode, Neyyoor</span>
               </span>
               <a
                 href={config.contact.googleMapsUrl}
