@@ -74,6 +74,7 @@ export const AdminPage = () => {
   const [authStep, setAuthStep] = useState('email'); // 'email' | 'otp'
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
+  const [serverStatus, setServerStatus] = useState(null);
   const [devOfflineMode, setDevOfflineMode] = useState(false);
 
   // Editor state
@@ -97,6 +98,9 @@ export const AdminPage = () => {
         const res = await fetch('/api/auth/session');
         if (res.ok) {
           const data = await res.json();
+          if (active && data?.serverStatus) {
+            setServerStatus(data.serverStatus);
+          }
           if (active && data?.authenticated && data?.email) {
             setAdminEmail(data.email);
           }
@@ -307,6 +311,26 @@ export const AdminPage = () => {
             <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{authError}</span>
+            </div>
+          )}
+
+          {serverStatus && (!serverStatus.hasSessionSecret || !serverStatus.hasEmailProvider) && (
+            <div className="mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1.5">
+              <p className="font-bold">Vercel Environment Variables Setup Needed:</p>
+              <ul className="space-y-1 text-[11px]">
+                <li>
+                  {serverStatus.hasSessionSecret ? 'OK' : 'Missing'}: <code>ADMIN_SESSION_SECRET</code>
+                </li>
+                <li>
+                  {serverStatus.hasEmailProvider ? 'OK' : 'Missing'}: <code>RESEND_API_KEY</code> / <code>BREVO_API_KEY</code> / <code>OTP_WEBHOOK_URL</code>
+                </li>
+                <li>
+                  {serverStatus.hasGitHubToken ? 'OK' : 'Optional for Live Publish'}: <code>GITHUB_TOKEN</code>
+                </li>
+              </ul>
+              <p className="text-[11px] text-amber-700 pt-1">
+                After adding variables in Vercel Dashboard -&gt; Settings -&gt; Environment Variables, click <strong>Redeploy</strong> on your latest deployment.
+              </p>
             </div>
           )}
 
