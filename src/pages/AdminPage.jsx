@@ -26,8 +26,6 @@ import {
 import { useChannel } from '../context/ChannelContext';
 import { encodeStreamUrl, getSecureStreamUrl } from '../utils/security';
 
-const DEV_ADMIN_EMAILS = ['devatvin@gmail.com', 'enostarhermas@gmail.com'];
-
 const TABS = [
   { id: 'channel', label: 'Channel & Live TV', icon: Tv },
   { id: 'schedule', label: 'Daily Schedule', icon: Calendar },
@@ -133,7 +131,7 @@ export const AdminPage = () => {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        if (import.meta.env.DEV && res.status === 404 && DEV_ADMIN_EMAILS.includes(normalized)) {
+        if (import.meta.env.DEV && res.status === 404) {
           setDevOfflineMode(true);
           setAdminEmail(normalized);
           showToast('Signed in via local dev preview mode.', 'info');
@@ -146,7 +144,7 @@ export const AdminPage = () => {
       setAuthStep('otp');
       showToast(`Verification code sent to ${normalized}`, 'success');
     } catch (err) {
-      if (import.meta.env.DEV && DEV_ADMIN_EMAILS.includes(normalized) && err.name === 'TypeError') {
+      if (import.meta.env.DEV && err.name === 'TypeError') {
         setDevOfflineMode(true);
         setAdminEmail(normalized);
         showToast('Signed in via local dev preview mode.', 'info');
@@ -335,15 +333,18 @@ export const AdminPage = () => {
           )}
 
           {authStep === 'email' ? (
-            <form onSubmit={handleRequestOtp} className="space-y-4">
+            <form onSubmit={handleRequestOtp} autoComplete="off" className="space-y-4">
               <div>
                 <label className={labelCls}>Authorized Admin Email</label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                   <input
                     type="email"
+                    name="admin_login_id"
                     required
-                    placeholder="devatvin@gmail.com"
+                    autoComplete="off"
+                    spellCheck={false}
+                    placeholder="Enter authorized admin email"
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
                     className={`${inputCls} pl-10`}
