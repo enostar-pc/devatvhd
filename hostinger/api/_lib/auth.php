@@ -11,12 +11,12 @@ function get_admin_secrets() {
     $abovePublic = dirname(__DIR__, 3) . '/devatv-secrets.php';
     $insideApi = dirname(__DIR__) . '/secrets.php';
 
-    if (is_file($abovePublic)) {
+    if (@is_file($abovePublic)) {
         $loaded = require $abovePublic;
         if (is_array($loaded)) {
             $secrets = $loaded;
         }
-    } elseif (is_file($insideApi)) {
+    } elseif (@is_file($insideApi)) {
         $loaded = require $insideApi;
         if (is_array($loaded)) {
             $secrets = $loaded;
