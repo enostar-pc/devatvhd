@@ -10,6 +10,7 @@ lerna-debug.log*
 # Dependencies
 node_modules
 dist
+dist-hostinger
 dist-ssr
 
 # Local env files

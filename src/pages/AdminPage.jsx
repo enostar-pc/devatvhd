@@ -314,20 +314,31 @@ export const AdminPage = () => {
 
           {serverStatus && (!serverStatus.hasSessionSecret || !serverStatus.hasEmailProvider) && (
             <div className="mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1.5">
-              <p className="font-bold">Vercel Environment Variables Setup Needed:</p>
+              <p className="font-bold">
+                {serverStatus.platform === 'hostinger'
+                  ? 'Hostinger Admin Secrets Setup Needed:'
+                  : 'Vercel Environment Variables Setup Needed:'}
+              </p>
               <ul className="space-y-1 text-[11px]">
                 <li>
                   {serverStatus.hasSessionSecret ? 'OK' : 'Missing'}: <code>ADMIN_SESSION_SECRET</code>
                 </li>
                 <li>
-                  {serverStatus.hasEmailProvider ? 'OK' : 'Missing'}: <code>RESEND_API_KEY</code> / <code>BREVO_API_KEY</code> / <code>OTP_WEBHOOK_URL</code>
+                  {serverStatus.hasEmailProvider ? 'OK' : 'Missing'}:{' '}
+                  {serverStatus.platform === 'hostinger'
+                    ? <code>OTP_WEBHOOK_URL / BREVO_API_KEY / RESEND_API_KEY / USE_PHP_MAIL</code>
+                    : <code>RESEND_API_KEY / BREVO_API_KEY / OTP_WEBHOOK_URL</code>}
                 </li>
-                <li>
-                  {serverStatus.hasGitHubToken ? 'OK' : 'Optional for Live Publish'}: <code>GITHUB_TOKEN</code>
-                </li>
+                {serverStatus.platform !== 'hostinger' && (
+                  <li>
+                    {serverStatus.hasGitHubToken ? 'OK' : 'Optional for Live Publish'}: <code>GITHUB_TOKEN</code>
+                  </li>
+                )}
               </ul>
               <p className="text-[11px] text-amber-700 pt-1">
-                After adding variables in Vercel Dashboard -&gt; Settings -&gt; Environment Variables, click <strong>Redeploy</strong> on your latest deployment.
+                {serverStatus.platform === 'hostinger'
+                  ? <>Configure <code>api/secrets.php</code> inside your Hostinger <code>public_html</code> folder (copy from <code>api/secrets.example.php</code>) and refresh this page.</>
+                  : <>After adding variables in Vercel Dashboard -&gt; Settings -&gt; Environment Variables, click <strong>Redeploy</strong> on your latest deployment.</>}
               </p>
             </div>
           )}

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:hostinger": "vite build && node scripts/build_hostinger.mjs",
     "preview": "vite preview",
     "sync:youtube": "python scripts/fetch_youtube.py"
   },
