@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useChannel } from '../context/ChannelContext';
 import { HlsPlayer } from './HlsPlayer';
-import { HandHeart, Crown, Volume2, Share2, Clock, Phone, Sparkles } from 'lucide-react';
+import { HandHeart, Crown, Volume2, Share2, Clock, Phone, Sparkles, Smartphone } from 'lucide-react';
 
 export const HeroSection = () => {
   const { config, showToast, openBooking } = useChannel();
@@ -84,6 +84,17 @@ export const HeroSection = () => {
             >
               <Crown className="w-4 h-4 text-white" /> Sponsor Today's Mass
             </button>
+            {config.social?.playStore && (
+              <a
+                href={config.social.playStore}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 transition shadow-md backdrop-blur-sm"
+                title="Download Deva TV App on Google Play"
+              >
+                <Smartphone className="w-4 h-4 text-emerald-300" /> Android App
+              </a>
+            )}
           </div>
         </div>
 

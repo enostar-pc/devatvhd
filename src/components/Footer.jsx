@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useChannel } from '../context/ChannelContext';
 import { AnimatedLogo } from './AnimatedLogo';
-import { Youtube, Facebook, Instagram, MessageCircle, Phone, Sparkles } from 'lucide-react';
+import { Youtube, Facebook, Instagram, MessageCircle, Phone, Smartphone } from 'lucide-react';
 
 export const Footer = () => {
   const { config } = useChannel();
@@ -66,6 +66,18 @@ export const Footer = () => {
                 <MessageCircle className="w-4 h-4" />
               </a>
             </div>
+            {config.social?.playStore && (
+              <a
+                href={config.social.playStore}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 mt-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition shadow-sm"
+                title="Download Deva TV HD App on Google Play"
+              >
+                <Smartphone className="w-4 h-4 text-emerald-300 shrink-0" />
+                <span>Get Deva TV on Google Play</span>
+              </a>
+            )}
           </div>
 
           {/* Quick Links */}
