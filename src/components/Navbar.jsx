@@ -8,7 +8,6 @@ import {
   X,
   Calendar,
   Church,
-  HandHeart,
   PlayCircle,
   Phone,
   MessageCircle,
@@ -78,9 +77,6 @@ export const Navbar = () => {
             </NavLink>
             <NavLink to="/services" className={getNavLinkClass}>
               <Church className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#FFD700]" /> Services & Mass
-            </NavLink>
-            <NavLink to="/prayer-request" className={getNavLinkClass}>
-              <HandHeart className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-emerald-400" /> Prayer Request
             </NavLink>
             <NavLink to="/shows" className={getNavLinkClass}>
               <PlayCircle className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#FFD700]" /> Shows
@@ -157,13 +153,6 @@ export const Navbar = () => {
             className="flex items-center gap-2 py-2 text-slate-100 hover:text-[#FFD700] border-b border-white/10 text-sm font-semibold"
           >
             <Church className="w-4 h-4 text-[#FFD700]" /> Online Mass & Devotional Sponsoring
-          </Link>
-          <Link
-            onClick={() => setIsMobileMenuOpen(false)}
-            to="/prayer-request"
-            className="flex items-center gap-2 py-2 text-emerald-300 hover:text-white border-b border-white/10 text-sm font-semibold"
-          >
-            <HandHeart className="w-4 h-4 text-emerald-400" /> Submit Prayer Request
           </Link>
           <Link
             onClick={() => setIsMobileMenuOpen(false)}

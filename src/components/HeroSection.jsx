@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useChannel } from '../context/ChannelContext';
 import { HlsPlayer } from './HlsPlayer';
-import { HandHeart, Crown, Volume2, Share2, Clock, Phone, Sparkles, Smartphone } from 'lucide-react';
+import { Crown, Volume2, Share2, Clock, Phone, Sparkles, Smartphone } from 'lucide-react';
 
 export const HeroSection = () => {
   const { config, showToast, openBooking } = useChannel();
@@ -72,12 +72,6 @@ export const HeroSection = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="#prayer-request"
-              className="bg-gradient-to-r from-[#0B3D2E] to-[#116149] hover:from-[#0f543f] hover:to-[#167d5e] text-white border border-[#FFD700]/40 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 transition shadow-md"
-            >
-              <HandHeart className="w-4 h-4 text-[#FFD700]" /> Send Prayer Intention
-            </a>
             <button
               onClick={() => openBooking('mass_sponsor')}
               className="btn-gold text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 shadow-lg"

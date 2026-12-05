@@ -41,7 +41,6 @@ const PAGE_HEADER_LABELS = {
   liveTv: 'Live TV Page',
   schedule: 'Schedule Page',
   services: 'Services & Mass Page',
-  prayerRequest: 'Prayer Request Page',
   shows: 'Shows & Archive Page',
   dth: 'DTH & Cable Page',
   donate: 'Donate Page',

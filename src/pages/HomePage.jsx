@@ -4,7 +4,6 @@ import {
   QuickPillars,
   ScheduleSection,
   ServicesSection,
-  PrayerRequestSection,
   ShowsSection,
   DthSection,
   DonationSection,
@@ -19,7 +18,6 @@ export const HomePage = () => {
       <QuickPillars />
       <ScheduleSection />
       <ServicesSection />
-      <PrayerRequestSection />
       <ShowsSection />
       <DthSection />
       <DonationSection />

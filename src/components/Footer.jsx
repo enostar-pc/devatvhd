@@ -89,7 +89,6 @@ export const Footer = () => {
               <li><Link to="/live-tv" className="hover:text-[#FFD700] transition">24x7 Live Stream</Link></li>
               <li><Link to="/schedule" className="hover:text-[#FFD700] transition">Daily Program Guide</Link></li>
               <li><Link to="/services" className="hover:text-[#FFD700] transition">Mass & Rosary Sponsoring</Link></li>
-              <li><Link to="/prayer-request" className="hover:text-emerald-300 transition text-emerald-300 font-semibold">Submit Prayer Intentions</Link></li>
               <li><Link to="/shows" className="hover:text-[#FFD700] transition">Video on Demand Archive</Link></li>
               <li><Link to="/dth" className="hover:text-[#FFD700] transition">Cable TV & DTH Tuning</Link></li>
             </ul>

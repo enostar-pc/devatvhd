@@ -19,7 +19,6 @@ export { HeroSection } from './HeroSection';
 export { QuickPillars } from './QuickPillars';
 export { ScheduleSection } from './ScheduleSection';
 export { ServicesSection } from './ServicesSection';
-export { PrayerRequestSection } from './PrayerRequestSection';
 export { ShowsSection } from './ShowsSection';
 export { DthSection } from './DthSection';
 export { DonationSection } from './DonationSection';
