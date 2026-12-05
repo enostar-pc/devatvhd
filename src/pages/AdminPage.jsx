@@ -733,13 +733,43 @@ export const AdminPage = () => {
                           onChange={(e) => updateArrayItem('schedule', idx, 'duration', e.target.value)}
                         />
                       </div>
-                      <div className="sm:col-span-2">
+                      <div>
                         <label className={labelCls}>Image Path or URL</label>
                         <input
                           className={inputCls}
                           value={item.image || ''}
                           onChange={(e) => updateArrayItem('schedule', idx, 'image', e.target.value)}
                         />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Broadcast Days</label>
+                        <select
+                          className={inputCls}
+                          value={
+                            Array.isArray(item.days) && item.days.includes('sunday')
+                              ? 'sunday'
+                              : Array.isArray(item.excludeDays) && item.excludeDays.includes('sunday')
+                              ? 'weekday'
+                              : 'all'
+                          }
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setDraft((prev) => {
+                              const list = [...(prev.schedule || [])];
+                              const nextItem = { ...list[idx] };
+                              delete nextItem.days;
+                              delete nextItem.excludeDays;
+                              if (val === 'sunday') nextItem.days = ['sunday'];
+                              if (val === 'weekday') nextItem.excludeDays = ['sunday'];
+                              list[idx] = nextItem;
+                              return { ...prev, schedule: list };
+                            });
+                          }}
+                        >
+                          <option value="all">Every Day</option>
+                          <option value="sunday">Sundays Only</option>
+                          <option value="weekday">Mon – Sat Only (Excludes Sunday)</option>
+                        </select>
                       </div>
                     </div>
                   </div>

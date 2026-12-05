@@ -161,6 +161,19 @@
       "host": "Celebrant Priest",
       "duration": "60 min",
       "isLive": true,
+      "excludeDays": ["sunday"],
+      "image": "/images/church-festival-live.jpg"
+    },
+    {
+      "id": 17,
+      "time": "10:00 AM",
+      "title": "Arul Thedal Holy Mass (Sunday)",
+      "tamilTitle": "ஞாயிறு அருள் தேடல் திருப்பலி நேரலை",
+      "category": "Holy Mass",
+      "host": "Celebrant Priest",
+      "duration": "60 min",
+      "isLive": true,
+      "days": ["sunday"],
       "image": "/images/church-festival-live.jpg"
     },
     {
@@ -192,6 +205,7 @@
       "host": "KC Trichy Celebrants",
       "duration": "120 min",
       "isLive": true,
+      "excludeDays": ["sunday"],
       "image": "/images/schedule/trichy-mass.jpg"
     },
     {
@@ -274,6 +288,17 @@
       "host": "Deva TV Fathers",
       "duration": "10 min",
       "image": "/images/schedule/night-prayer.jpg"
+    },
+    {
+      "id": 18,
+      "time": "10:00 PM",
+      "title": "Vatican Message by Pope",
+      "tamilTitle": "திருத்தந்தை வழங்கும் வத்திக்கான் செய்தி",
+      "category": "Teachings",
+      "host": "Vatican Media",
+      "duration": "10 min",
+      "days": ["sunday"],
+      "image": "/images/schedule/yesuvai-kanbom.jpg"
     },
     {
       "id": 16,

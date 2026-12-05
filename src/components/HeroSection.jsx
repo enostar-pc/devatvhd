@@ -3,44 +3,34 @@ import { Link } from 'react-router-dom';
 import { useChannel } from '../context/ChannelContext';
 import { HlsPlayer } from './HlsPlayer';
 import { Crown, Volume2, Share2, Clock, Sparkles, Smartphone } from 'lucide-react';
+import { filterScheduleByDay, getIstDate, getIstDayName, parseTimeToMinutes } from '../utils/schedule';
 
 export const HeroSection = () => {
   const { config, showToast, openBooking } = useChannel();
 
-  // Find current and up next program based on actual clock time with useMemo
+  // Find current and up next program based on IST clock & day of week
   const { currentProgram, nextProgram } = useMemo(() => {
-    const schedule = config.schedule;
-    if (!schedule || schedule.length === 0) {
+    const todaySchedule = filterScheduleByDay(config.schedule, getIstDayName());
+    if (!todaySchedule || todaySchedule.length === 0) {
       return { currentProgram: { title: "Deva TV HD", time: "24x7" }, nextProgram: { title: "Live", time: "" } };
     }
 
-    const now = new Date();
-    const currentMins = now.getHours() * 60 + now.getMinutes();
-
-    const parseToMinutes = (timeStr) => {
-      const match = timeStr.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-      if (!match) return 0;
-      let h = parseInt(match[1], 10);
-      const m = parseInt(match[2], 10);
-      const period = match[3].toUpperCase();
-      if (period === 'PM' && h !== 12) h += 12;
-      if (period === 'AM' && h === 12) h = 0;
-      return h * 60 + m;
-    };
+    const istNow = getIstDate();
+    const currentMins = istNow.getHours() * 60 + istNow.getMinutes();
 
     let activeIdx = 0;
-    for (let i = 0; i < schedule.length; i++) {
-      if (parseToMinutes(schedule[i].time) <= currentMins) {
+    for (let i = 0; i < todaySchedule.length; i++) {
+      if (parseTimeToMinutes(todaySchedule[i].time) <= currentMins) {
         activeIdx = i;
       } else {
         break;
       }
     }
 
-    const nextIdx = (activeIdx + 1) % schedule.length;
+    const nextIdx = (activeIdx + 1) % todaySchedule.length;
     return {
-      currentProgram: schedule[activeIdx],
-      nextProgram: schedule[nextIdx]
+      currentProgram: todaySchedule[activeIdx],
+      nextProgram: todaySchedule[nextIdx]
     };
   }, [config.schedule]);
 

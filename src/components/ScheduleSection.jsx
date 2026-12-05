@@ -2,18 +2,25 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useChannel } from '../context/ChannelContext';
 import { Bell, ArrowRight, UserCircle, CalendarX, Tv } from 'lucide-react';
+import { filterScheduleByDay, getIstDayName } from '../utils/schedule';
 
 export const ScheduleSection = () => {
   const { config, showToast } = useChannel();
   const [filter, setFilter] = useState('all');
+  const [dayMode, setDayMode] = useState(() => (getIstDayName() === 'sunday' ? 'sunday' : 'weekday'));
+
+  const daySchedule = useMemo(() => {
+    const targetDay = dayMode === 'sunday' ? 'sunday' : 'monday';
+    return filterScheduleByDay(config.schedule, targetDay);
+  }, [config.schedule, dayMode]);
 
   const filteredSchedule = useMemo(() => {
-    return config.schedule.filter((item) => {
+    return daySchedule.filter((item) => {
       if (filter === 'all') return true;
       if (filter === 'saints') return item.category.toLowerCase().includes('saint') || item.category.toLowerCase().includes('teaching');
       return item.category.toLowerCase().includes(filter.toLowerCase());
     });
-  }, [config.schedule, filter]);
+  }, [daySchedule, filter]);
 
   return (
     <section id="schedule" className="py-20 bg-slate-50">
@@ -29,6 +36,30 @@ export const ScheduleSection = () => {
           <p className="text-slate-600 text-sm md:text-base mt-2">
             Explore Deva TV's 24-hour spiritual programming lineup across Holy Masses, Rosary prayers, Saints history, and Bible movies.
           </p>
+
+          {/* Day Toggle (Mon-Sat vs Sunday Special) */}
+          <div className="inline-flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm mt-5">
+            <button
+              onClick={() => setDayMode('weekday')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+                dayMode === 'weekday'
+                  ? 'bg-[#0B1A4A] text-[#FFD700] shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Mon – Sat Schedule
+            </button>
+            <button
+              onClick={() => setDayMode('sunday')}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+                dayMode === 'sunday'
+                  ? 'bg-[#0B1A4A] text-[#FFD700] shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Sunday Schedule
+            </button>
+          </div>
 
           {/* Filter Tabs */}
           <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
