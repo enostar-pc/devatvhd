@@ -57,13 +57,8 @@ export const BroadcastTicker = () => {
       {/* Marquee Ticker (Single continuous horizontal line) */}
       <div className="overflow-hidden flex-1 min-w-0 relative pl-2.5 sm:pl-3.5 z-10 whitespace-nowrap">
         <div className="ticker-content inline-block whitespace-nowrap tracking-wide text-slate-100 font-medium text-[10px] sm:text-xs">
-          {specialNotice && (
-            <>
-              <strong className="text-red-400 uppercase">{specialNotice}</strong>
-              {' | '}
-            </>
-          )}
-          <strong className="text-[#FFD700]">{config.name} 24x7 BROADCAST</strong> | Today: {todayStr} | Prayer Hotline: <span className="text-[#FFD700] font-bold">{config.contact.phone1}</span> | {config.tickerAnnouncement}
+          <strong className="text-[#FFD700]">{config.name} 24x7 BROADCAST</strong> | Today: {todayStr} | Prayer Hotline: <span className="text-[#FFD700] font-bold">{config.contact.phone1}</span>
+          {specialNotice ? ` | ${specialNotice}` : ''} | {config.tickerAnnouncement}
         </div>
       </div>
 
