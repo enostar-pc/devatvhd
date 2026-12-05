@@ -10,21 +10,19 @@ const getSpecialLiveNotice = () => {
   const day = istNow.getDay(); // 0 = Sunday, 2 = Tuesday
   const mins = istNow.getHours() * 60 + istNow.getMinutes();
 
-  // Sunday 7:00 AM live window (6:30 AM - 9:00 AM IST)
+  // Sunday morning 7:00 AM (6:30 AM - 9:00 AM IST) & rest of Sunday
   if (day === 0 && mins >= 390 && mins <= 540) {
-    return "LIVE NOW (Sunday 07:00 AM): Chemparuthivilai - St. Antony's Church LIVE";
+    return "Chemparuthivilai - St. Antony's Church LIVE (07:00 AM)";
   }
-  // Rest of Sunday notice
   if (day === 0) {
-    return "Every Sunday 07:00 AM: Chemparuthivilai - St. Antony's Church LIVE";
+    return "07:00 AM: Chemparuthivilai - St. Antony's Church LIVE";
   }
-  // Tuesday 6:30 PM Novena Mass window (6:00 PM - 8:30 PM IST)
+  // Tuesday evening 6:30 PM (6:00 PM - 8:30 PM IST) & rest of Tuesday
   if (day === 2 && mins >= 1080 && mins <= 1230) {
-    return 'LIVE NOW (Tuesday 06:30 PM): Novena Mass LIVE';
+    return 'Novena Mass LIVE (06:30 PM)';
   }
-  // Rest of Tuesday notice
   if (day === 2) {
-    return 'Every Tuesday 06:30 PM: Novena Mass LIVE';
+    return '06:30 PM: Novena Mass LIVE';
   }
   return '';
 };
