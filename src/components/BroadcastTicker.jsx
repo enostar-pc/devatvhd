@@ -1,9 +1,45 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useChannel } from '../context/ChannelContext';
 import { Phone, MessageCircle } from 'lucide-react';
 
+const getSpecialLiveNotice = () => {
+  // Use India Standard Time (Asia/Kolkata) for consistent church broadcast timing
+  const istNow = new Date(
+    new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })
+  );
+  const day = istNow.getDay(); // 0 = Sunday, 2 = Tuesday
+  const mins = istNow.getHours() * 60 + istNow.getMinutes();
+
+  // Sunday 7:00 AM live window (6:30 AM - 9:00 AM IST)
+  if (day === 0 && mins >= 390 && mins <= 540) {
+    return "LIVE NOW (Sunday 07:00 AM): Chemparuthivilai - St. Antony's Church LIVE";
+  }
+  // Rest of Sunday notice
+  if (day === 0) {
+    return "Every Sunday 07:00 AM: Chemparuthivilai - St. Antony's Church LIVE";
+  }
+  // Tuesday 6:30 PM Novena Mass window (6:00 PM - 8:30 PM IST)
+  if (day === 2 && mins >= 1080 && mins <= 1230) {
+    return 'LIVE NOW (Tuesday 06:30 PM): Novena Mass LIVE';
+  }
+  // Rest of Tuesday notice
+  if (day === 2) {
+    return 'Every Tuesday 06:30 PM: Novena Mass LIVE';
+  }
+  return '';
+};
+
 export const BroadcastTicker = () => {
   const { config } = useChannel();
+  const [specialNotice, setSpecialNotice] = useState(() => getSpecialLiveNotice());
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSpecialNotice(getSpecialLiveNotice());
+    }, 60 * 1000);
+    return () => clearInterval(id);
+  }, []);
+
   const todayStr = new Date().toLocaleDateString('en-IN', {
     weekday: 'short',
     month: 'short',
@@ -23,6 +59,12 @@ export const BroadcastTicker = () => {
       {/* Marquee Ticker (Single continuous horizontal line) */}
       <div className="overflow-hidden flex-1 min-w-0 relative pl-2.5 sm:pl-3.5 z-10 whitespace-nowrap">
         <div className="ticker-content inline-block whitespace-nowrap tracking-wide text-slate-100 font-medium text-[10px] sm:text-xs">
+          {specialNotice && (
+            <>
+              <strong className="text-red-400 uppercase">{specialNotice}</strong>
+              {' | '}
+            </>
+          )}
           <strong className="text-[#FFD700]">{config.name} 24x7 BROADCAST</strong> | Today: {todayStr} | Prayer Hotline: <span className="text-[#FFD700] font-bold">{config.contact.phone1}</span> | {config.tickerAnnouncement}
         </div>
       </div>
