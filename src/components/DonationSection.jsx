@@ -15,7 +15,9 @@ export const DonationSection = () => {
   const upiUri = encodeURIComponent(
     `upi://pay?pa=${config.donation.upiId}&pn=${encodeURIComponent(config.name)}&cu=INR`
   );
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${upiUri}`;
+  const qrUrl =
+    config.donation.qrImage ||
+    `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${upiUri}`;
 
   return (
     <section id="donate" className="py-20 bg-amber-50/50">
@@ -53,34 +55,38 @@ export const DonationSection = () => {
                       {config.donation.bankName}, {config.donation.branch}
                     </span>
                   </div>
-                  <div>
-                    <span className="text-slate-400 block font-medium">Account Number</span>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-slate-900 text-sm">
-                        {config.donation.accountNumber}
-                      </span>
-                      <button
-                        onClick={() => copyToClipboard(config.donation.accountNumber, 'Account Number')}
-                        className="text-amber-600 hover:text-amber-700 font-semibold text-[11px] flex items-center gap-1"
-                      >
-                        <Copy className="w-3 h-3" /> Copy
-                      </button>
+                  {config.donation.accountNumber && (
+                    <div>
+                      <span className="text-slate-400 block font-medium">Account Number</span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-bold text-slate-900 text-sm">
+                          {config.donation.accountNumber}
+                        </span>
+                        <button
+                          onClick={() => copyToClipboard(config.donation.accountNumber, 'Account Number')}
+                          className="text-amber-600 hover:text-amber-700 font-semibold text-[11px] flex items-center gap-1"
+                        >
+                          <Copy className="w-3 h-3" /> Copy
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <span className="text-slate-400 block font-medium">IFSC Code</span>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-slate-900 text-sm">
-                        {config.donation.ifscCode}
-                      </span>
-                      <button
-                        onClick={() => copyToClipboard(config.donation.ifscCode, 'IFSC Code')}
-                        className="text-amber-600 hover:text-amber-700 font-semibold text-[11px] flex items-center gap-1"
-                      >
-                        <Copy className="w-3 h-3" /> Copy
-                      </button>
+                  )}
+                  {config.donation.ifscCode && (
+                    <div>
+                      <span className="text-slate-400 block font-medium">IFSC Code</span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-bold text-slate-900 text-sm">
+                          {config.donation.ifscCode}
+                        </span>
+                        <button
+                          onClick={() => copyToClipboard(config.donation.ifscCode, 'IFSC Code')}
+                          className="text-amber-600 hover:text-amber-700 font-semibold text-[11px] flex items-center gap-1"
+                        >
+                          <Copy className="w-3 h-3" /> Copy
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
 

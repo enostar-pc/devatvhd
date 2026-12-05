@@ -74,6 +74,7 @@
     "accountNumber": "",
     "ifscCode": "",
     "upiId": "6379488536",
+    "qrImage": "/images/payment-qr.jpg",
     "qrNote": "Scan with any UPI app (GPay, PhonePe, Paytm, BHIM to 6379488536)"
   },
   "dthPlatforms": [

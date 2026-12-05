@@ -1069,11 +1069,20 @@ export const AdminPage = () => {
                   />
                 </div>
                 <div>
-                  <label className={labelCls}>UPI ID (Auto-updates QR Code)</label>
+                  <label className={labelCls}>UPI ID / Mobile Number</label>
                   <input
                     className={inputCls}
                     value={draft.donation?.upiId || ''}
                     onChange={(e) => updateNested('donation', 'upiId', e.target.value)}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className={labelCls}>Payment QR Image Path or URL</label>
+                  <input
+                    className={inputCls}
+                    placeholder="/images/payment-qr.jpg"
+                    value={draft.donation?.qrImage || ''}
+                    onChange={(e) => updateNested('donation', 'qrImage', e.target.value)}
                   />
                 </div>
                 <div className="sm:col-span-2">
