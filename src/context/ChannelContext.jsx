@@ -27,13 +27,17 @@ export const ChannelProvider = ({ children }) => {
 
   const config = useMemo(() => buildChannelConfig(rawSiteData), [rawSiteData]);
 
-  // YouTube Auto-Sync State with LocalStorage caching
+  // YouTube Auto-Sync State with LocalStorage caching (expires stale cache after 15 minutes)
   const [youtubeVideos, setYoutubeVideos] = useState(() => {
     try {
       const cached = localStorage.getItem('devatv_youtube_cache');
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (parsed?.videos?.length) return parsed.videos;
+        const isFresh = parsed?.timestamp && (Date.now() - parsed.timestamp) < 15 * 60 * 1000;
+        const sameChannel = !parsed?.channelId || parsed.channelId === defaultSiteData?.youtubeStream?.channelId;
+        if (isFresh && sameChannel && parsed?.videos?.length) {
+          return parsed.videos;
+        }
       }
     } catch {
       // Ignore cache read error
@@ -149,18 +153,28 @@ export const ChannelProvider = ({ children }) => {
     return json;
   }, [showToast]);
 
-  // Helper to parse XML Atom feed if using a raw CORS proxy
+  // Helper to parse XML Atom feed (supports namespaced tags like yt:videoId & media:description)
   const parseYouTubeXml = useCallback((xmlString) => {
     try {
       const parser = new DOMParser();
       const xml = parser.parseFromString(xmlString, 'text/xml');
-      const entries = xml.querySelectorAll('entry');
+      const entries = xml.getElementsByTagName('entry');
       const parsed = [];
-      entries.forEach((entry) => {
-        const vidId = entry.querySelector('videoId')?.textContent;
-        const title = entry.querySelector('title')?.textContent;
-        const published = entry.querySelector('published')?.textContent;
-        const desc = entry.querySelector('description')?.textContent || '';
+      for (let i = 0; i < entries.length; i += 1) {
+        const entry = entries[i];
+        const vidId =
+          entry.getElementsByTagName('yt:videoId')[0]?.textContent ||
+          entry.getElementsByTagNameNS('*', 'videoId')[0]?.textContent ||
+          entry.getElementsByTagName('videoId')[0]?.textContent ||
+          '';
+        const title = entry.getElementsByTagName('title')[0]?.textContent || '';
+        const published = entry.getElementsByTagName('published')[0]?.textContent || '';
+        const desc = (
+          entry.getElementsByTagName('media:description')[0]?.textContent ||
+          entry.getElementsByTagNameNS('*', 'description')[0]?.textContent ||
+          entry.getElementsByTagName('description')[0]?.textContent ||
+          ''
+        ).replace(/\s+/g, ' ').trim();
         if (vidId && title) {
           parsed.push({
             id: vidId,
@@ -168,11 +182,11 @@ export const ChannelProvider = ({ children }) => {
             url: `https://www.youtube.com/watch?v=${vidId}`,
             embedUrl: `https://www.youtube-nocookie.com/embed/${vidId}`,
             thumbnail: `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
-            published: published || '',
+            published,
             description: desc.slice(0, 160) + (desc.length > 160 ? '...' : '')
           });
         }
-      });
+      }
       return parsed;
     } catch {
       return [];
@@ -187,43 +201,71 @@ export const ChannelProvider = ({ children }) => {
 
     let fetched = false;
 
+    const commitVideos = (list, label) => {
+      setYoutubeVideos(list);
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      setLastSyncTime(timeStr);
+      try {
+        localStorage.setItem('devatv_youtube_cache', JSON.stringify({
+          channelId,
+          timestamp: Date.now(),
+          videos: list
+        }));
+      } catch {
+        // Ignore storage quota errors
+      }
+      fetched = true;
+      if (isManual) showToast(`Synced ${list.length} videos from @devatvin${label ? ` (${label})` : ''}!`, 'success');
+    };
+
+    // Strategy 1: First-party /api/youtube endpoint (Vercel & Hostinger)
     try {
-      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, {
-        signal: AbortSignal.timeout(6000)
+      const res = await fetch(`/api/youtube?channelId=${encodeURIComponent(channelId)}`, {
+        signal: AbortSignal.timeout(8000)
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.status === 'ok' && data.items && data.items.length > 0) {
-          const formatted = data.items.map((item) => {
-            const vidId = item.guid ? item.guid.replace('yt:video:', '') : (item.link.match(/v=([^&]+)/)?.[1] || '');
-            return {
-              id: vidId,
-              title: item.title,
-              url: item.link,
-              embedUrl: `https://www.youtube-nocookie.com/embed/${vidId}`,
-              thumbnail: item.thumbnail || `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
-              published: item.pubDate,
-              description: item.description ? item.description.replace(/<[^>]*>?/gm, '').slice(0, 160) + '...' : ''
-            };
-          });
-
-          if (formatted.length > 0) {
-            setYoutubeVideos(formatted);
-            const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            setLastSyncTime(timeStr);
-            localStorage.setItem('devatv_youtube_cache', JSON.stringify({
-              timestamp: Date.now(),
-              videos: formatted
-            }));
-            fetched = true;
-            if (isManual) showToast(`Synced ${formatted.length} videos from @devatvin!`, 'success');
-          }
+        if (data?.ok && Array.isArray(data.videos) && data.videos.length > 0) {
+          commitVideos(data.videos, '');
         }
       }
     } catch {
-      // Fallback to next proxy
+      // Fallback to RSS2JSON
     }
 
+    // Strategy 2: RSS2JSON fallback
+    if (!fetched) {
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, {
+          signal: AbortSignal.timeout(6000)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === 'ok' && data.items && data.items.length > 0) {
+            const formatted = data.items.map((item) => {
+              const vidId = item.guid ? item.guid.replace('yt:video:', '') : (item.link.match(/v=([^&]+)/)?.[1] || '');
+              return {
+                id: vidId,
+                title: item.title,
+                url: item.link,
+                embedUrl: `https://www.youtube-nocookie.com/embed/${vidId}`,
+                thumbnail: item.thumbnail || `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
+                published: item.pubDate,
+                description: item.description ? item.description.replace(/<[^>]*>?/gm, '').slice(0, 160) + '...' : ''
+              };
+            });
+
+            if (formatted.length > 0) {
+              commitVideos(formatted, '');
+            }
+          }
+        }
+      } catch {
+        // Fallback to AllOrigins proxy
+      }
+    }
+
+    // Strategy 3: AllOrigins proxy fallback
     if (!fetched) {
       try {
         const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`, {
@@ -233,15 +275,7 @@ export const ChannelProvider = ({ children }) => {
           const xmlText = await res.text();
           const parsed = parseYouTubeXml(xmlText);
           if (parsed.length > 0) {
-            setYoutubeVideos(parsed);
-            const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            setLastSyncTime(timeStr);
-            localStorage.setItem('devatv_youtube_cache', JSON.stringify({
-              timestamp: Date.now(),
-              videos: parsed
-            }));
-            fetched = true;
-            if (isManual) showToast(`Synced ${parsed.length} videos from @devatvin via proxy!`, 'success');
+            commitVideos(parsed, 'via proxy');
           }
         }
       } catch {

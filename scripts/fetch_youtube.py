@@ -1,5 +1,6 @@
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 import json
 import os
 
@@ -69,7 +70,7 @@ def fetch_youtube_feed():
                 "channelId": CHANNEL_ID,
                 "channelHandle": "@devatvin",
                 "channelName": channel_name,
-                "lastUpdated": urllib.request.format_date_time() if hasattr(urllib.request, 'format_date_time') else "",
+                "lastUpdated": datetime.now(timezone.utc).isoformat(),
                 "videos": videos
             }
 
