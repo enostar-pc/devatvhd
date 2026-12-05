@@ -2,11 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useChannel } from '../context/ChannelContext';
 import { Phone, MessageCircle } from 'lucide-react';
 
-const getSpecialLiveNotice = () => {
-  // Use India Standard Time (Asia/Kolkata) for consistent church broadcast timing
-  const istNow = new Date(
-    new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })
-  );
+const getIstNow = () =>
+  new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+
+const getSpecialLiveNotice = (istNow = getIstNow()) => {
   const day = istNow.getDay(); // 0 = Sunday, 2 = Tuesday
   const mins = istNow.getHours() * 60 + istNow.getMinutes();
 
@@ -27,18 +26,37 @@ const getSpecialLiveNotice = () => {
   return '';
 };
 
+const formatTickerForDay = (announcement, isSunday) => {
+  if (!announcement || !isSunday) return announcement;
+
+  return announcement
+    // Sunday Arul Thedal Holy Mass airs at 10:00 AM (07:00 AM is Chemparuthivilai LIVE)
+    .replace(/07:00 AM \(Arul Thedal\)/gi, '10:00 AM (Arul Thedal)')
+    // KC Trichy Holy Mass does not air on Sundays
+    .replace(/\s*,?\s*12:00 PM \(KC Trichy\)/gi, '')
+    .replace(/\s*,?\s*KC Trichy[^,|]*/gi, '')
+    .replace(/Holy Masses:\s*,/gi, 'Holy Masses:')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+};
+
 export const BroadcastTicker = () => {
   const { config } = useChannel();
-  const [specialNotice, setSpecialNotice] = useState(() => getSpecialLiveNotice());
+  const [istNow, setIstNow] = useState(() => getIstNow());
 
   useEffect(() => {
     const id = setInterval(() => {
-      setSpecialNotice(getSpecialLiveNotice());
+      setIstNow(getIstNow());
     }, 60 * 1000);
     return () => clearInterval(id);
   }, []);
 
+  const isSunday = istNow.getDay() === 0;
+  const specialNotice = getSpecialLiveNotice(istNow);
+  const tickerText = formatTickerForDay(config.tickerAnnouncement, isSunday);
+
   const todayStr = new Date().toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
     weekday: 'short',
     month: 'short',
     day: 'numeric'
@@ -58,7 +76,7 @@ export const BroadcastTicker = () => {
       <div className="overflow-hidden flex-1 min-w-0 relative pl-2.5 sm:pl-3.5 z-10 whitespace-nowrap">
         <div className="ticker-content inline-block whitespace-nowrap tracking-wide text-slate-100 font-medium text-[10px] sm:text-xs">
           <strong className="text-[#FFD700]">{config.name} 24x7 BROADCAST</strong> | Today: {todayStr} | Prayer Hotline: <span className="text-[#FFD700] font-bold">{config.contact.phone1}</span>
-          {specialNotice ? ` | ${specialNotice}` : ''} | {config.tickerAnnouncement}
+          {specialNotice ? ` | ${specialNotice}` : ''} | {tickerText}
         </div>
       </div>
 
