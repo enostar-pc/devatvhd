@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { useChannel } from '../context/ChannelContext';
 import { Bell, ArrowRight, UserCircle, CalendarX, Tv } from 'lucide-react';
 
@@ -123,9 +124,9 @@ export const ScheduleSection = () => {
                   >
                     <Bell className="w-3.5 h-3.5" /> Set Reminder
                   </button>
-                  <a href="#live-tv" className="text-xs font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1">
+                  <Link to="/live-tv" className="text-xs font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1">
                     Watch Channel <ArrowRight className="w-3 h-3" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             ))

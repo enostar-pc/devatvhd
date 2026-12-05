@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { useChannel } from '../context/ChannelContext';
 import { HlsPlayer } from './HlsPlayer';
-import { Crown, Volume2, Share2, Clock, Phone, Sparkles, Smartphone } from 'lucide-react';
+import { Crown, Volume2, Share2, Clock, Sparkles, Smartphone } from 'lucide-react';
 
 export const HeroSection = () => {
   const { config, showToast, openBooking } = useChannel();
@@ -150,9 +151,9 @@ export const HeroSection = () => {
                 <span className="text-xs font-bold uppercase tracking-wider text-[#FFD700] flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5" /> Program Guide
                 </span>
-                <a href="#schedule" className="text-xs text-slate-200 hover:text-white underline">
+                <Link to="/schedule" className="text-xs text-slate-200 hover:text-white underline">
                   View Full Schedule
-                </a>
+                </Link>
               </div>
               
               <div className="relative z-10 mt-4 space-y-3">
@@ -168,26 +169,6 @@ export const HeroSection = () => {
                   <span className="text-[10px] font-bold uppercase text-emerald-200 tracking-wider">Up Next at {nextProgram.time}</span>
                   <h4 className="font-bold text-slate-100 text-sm mt-0.5">{nextProgram.title}</h4>
                   <p className="text-xs text-slate-300 mt-1">{nextProgram.tamilTitle}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Prayer Help Box (Royal Navy to Blue with Gold Stars) */}
-            <div className="bg-gradient-to-br from-[#0B1A4A] to-[#1B3A8C] rounded-2xl p-5 text-white shadow-2xl border border-[#FFD700]/30 relative overflow-hidden">
-              <div className="stars-overlay opacity-40"></div>
-              <div className="relative z-10">
-                <span className="text-[10px] uppercase font-black tracking-widest text-[#FFD700] flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-[#FFD700]" /> 24x7 Pastoral Help
-                </span>
-                <h4 className="font-extrabold text-xl mt-1 text-white">Need Urgent Prayer?</h4>
-                <p className="text-xs text-slate-200 mt-1">Our intercessory prayer line near St. George Kurusady, Elanthavilai is open for you.</p>
-                <div className="mt-4">
-                  <a
-                    href={`tel:${config.contact.phone1.replace(/\s+/g, '')}`}
-                    className="btn-gold text-white text-xs font-bold py-2.5 px-4 rounded-xl inline-flex items-center gap-2 shadow-lg"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-white" /> Call {config.contact.phone1}
-                  </a>
                 </div>
               </div>
             </div>
