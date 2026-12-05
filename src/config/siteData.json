@@ -69,10 +69,10 @@
   },
   "donation": {
     "trustName": "DEVA TV",
-    "bankName": "State Bank of India",
-    "branch": "Thickanamcode / Neyyoor Branch, Kanyakumari",
+    "bankName": "Union Bank of India",
+    "branch": "Thuckalay, Kanyakumari",
     "accountNumber": "",
-    "ifscCode": "",
+    "ifscCode": "UBIN0934356",
     "upiId": "6379488536",
     "qrImage": "/images/payment-qr.jpg",
     "qrNote": "Scan with any UPI app (GPay, PhonePe, Paytm, BHIM to 6379488536)"
