@@ -290,15 +290,30 @@ export const ChannelProvider = ({ children }) => {
     setIsSyncingYouTube(false);
   }, [config.youtubeStream.channelId, parseYouTubeXml, showToast]);
 
-  // Initial sync & silent 3-minute polling loop
+  // Initial sync deferred until browser idle (keeps initial paint & HLS stream startup snappy) + 3-minute polling
   useEffect(() => {
-    syncYouTube(false);
+    let idleHandle = null;
+    let fallbackTimer = null;
+
+    if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+      idleHandle = window.requestIdleCallback(() => syncYouTube(false), { timeout: 1500 });
+    } else {
+      fallbackTimer = setTimeout(() => syncYouTube(false), 0);
+    }
 
     const interval = setInterval(() => {
       syncYouTube(false);
     }, 3 * 60 * 1000);
 
-    return () => clearInterval(interval);
+    return () => {
+      if (idleHandle !== null && typeof window !== 'undefined' && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (fallbackTimer !== null) {
+        clearTimeout(fallbackTimer);
+      }
+      clearInterval(interval);
+    };
   }, [syncYouTube]);
 
   // Service Booking Handlers

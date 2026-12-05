@@ -4,9 +4,9 @@ import { ChannelProvider } from './context/ChannelContext';
 import { MainLayout } from './layouts/MainLayout';
 import { isSecurityLocked } from './utils/security';
 import { Lock } from 'lucide-react';
+import { HomePage } from './pages/HomePage';
 
-// Code-split route components for optimized bundle performance
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+// Code-split secondary route components for optimized bundle performance
 const LiveTvPage = lazy(() => import('./pages/LiveTvPage').then((m) => ({ default: m.LiveTvPage })));
 const SchedulePage = lazy(() => import('./pages/SchedulePage').then((m) => ({ default: m.SchedulePage })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));

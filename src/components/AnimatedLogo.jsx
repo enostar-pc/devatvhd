@@ -1,126 +1,219 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
+
+const DEFAULT_SEQUENCE_CONFIG = {
+  folder: '/logo-sequence/',
+  prefix: 'Pre-comp 1_',
+  extension: '.png',
+  startFrame: 1,
+  totalFrames: 744,
+  fps: 25,
+  padZeroes: 5
+};
+
+// Shared across all AnimatedLogo instances (e.g. Navbar + Footer) to avoid duplicate fetches
+const sharedFrameCache = new Map();
+const BUFFER_AHEAD = 4;
+const MAX_CACHED_FRAMES = 48;
+
+const getFrameUrl = (frameNum, { folder, prefix, extension, padZeroes }) => {
+  const pad = padZeroes || 5;
+  const numStr = frameNum.toString().padStart(pad, '0');
+  return `${folder}${prefix}${numStr}${extension}`;
+};
+
+const getOrLoadFrame = (url, onFirstLoad) => {
+  const existing = sharedFrameCache.get(url);
+  if (existing) {
+    // Refresh insertion order for simple LRU eviction
+    sharedFrameCache.delete(url);
+    sharedFrameCache.set(url, existing);
+    return existing;
+  }
+
+  const img = new Image();
+  img.decoding = 'async';
+  if (onFirstLoad) {
+    img.onload = () => onFirstLoad(img);
+  }
+  img.src = url;
+  sharedFrameCache.set(url, img);
+
+  while (sharedFrameCache.size > MAX_CACHED_FRAMES) {
+    const oldestKey = sharedFrameCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    sharedFrameCache.delete(oldestKey);
+  }
+
+  return img;
+};
 
 /**
  * AnimatedLogo Component
  * High-performance, flicker-free canvas playback for sequential frames.
- * Eliminates DOM image replacement blinking/flashes on high-refresh monitors.
+ * Uses a shared image cache, requestAnimationFrame loop (zero React re-renders),
+ * and pauses automatically when off-screen or when the browser tab is hidden.
  */
 export const AnimatedLogo = ({
   mode = 'sequence', // 'sequence' | 'gif' | 'video' | 'fallback'
-  sequenceConfig = {
-    folder: '/logo-sequence/',
-    prefix: 'Pre-comp 1_',
-    extension: '.png',
-    startFrame: 1,
-    totalFrames: 744,
-    fps: 25,
-    padZeroes: 5
-  },
+  sequenceConfig = DEFAULT_SEQUENCE_CONFIG,
   singleImageSrc = '/logo.gif',
   videoSrc = '/logo.webm',
-  className = "h-14 sm:h-16 xl:h-20 w-auto object-contain",
-  alt = "Deva TV Animated Logo"
+  className = 'h-14 sm:h-16 xl:h-20 w-auto object-contain',
+  alt = 'Deva TV Animated Logo'
 }) => {
-  const [currentFrame, setCurrentFrame] = useState(sequenceConfig.startFrame || 1);
+  const containerRef = useRef(null);
   const canvasRef = useRef(null);
-  const imageCacheRef = useRef(new Map());
-  const bufferAhead = 30; // Preload 30 frames ahead in memory
 
-  // Formatter for frame numbers with padding (e.g., 1 -> "00001")
-  const getFrameFilename = (frameNum) => {
-    const pad = sequenceConfig.padZeroes || 5;
-    const numStr = frameNum.toString().padStart(pad, '0');
-    return `${sequenceConfig.folder}${sequenceConfig.prefix}${numStr}${sequenceConfig.extension}`;
-  };
+  const folder = sequenceConfig?.folder ?? DEFAULT_SEQUENCE_CONFIG.folder;
+  const prefix = sequenceConfig?.prefix ?? DEFAULT_SEQUENCE_CONFIG.prefix;
+  const extension = sequenceConfig?.extension ?? DEFAULT_SEQUENCE_CONFIG.extension;
+  const startFrame = sequenceConfig?.startFrame ?? DEFAULT_SEQUENCE_CONFIG.startFrame;
+  const totalFrames = sequenceConfig?.totalFrames ?? DEFAULT_SEQUENCE_CONFIG.totalFrames;
+  const fps = sequenceConfig?.fps ?? DEFAULT_SEQUENCE_CONFIG.fps;
+  const padZeroes = sequenceConfig?.padZeroes ?? DEFAULT_SEQUENCE_CONFIG.padZeroes;
 
-  // Preload frames into Image cache for instant drawing
   useEffect(() => {
-    if (mode !== 'sequence') return;
-
-    const total = sequenceConfig.totalFrames || 744;
-    const start = sequenceConfig.startFrame || 1;
-
-    for (let i = 0; i < bufferAhead; i++) {
-      let targetFrame = currentFrame + i;
-      if (targetFrame >= start + total) {
-        targetFrame = start + (targetFrame - (start + total));
-      }
-      if (!imageCacheRef.current.has(targetFrame)) {
-        const img = new Image();
-        img.src = getFrameFilename(targetFrame);
-        imageCacheRef.current.set(targetFrame, img);
-      }
-    }
-
-    // Clean up frames far behind to manage memory smoothly
-    if (imageCacheRef.current.size > 120) {
-      for (const [key] of imageCacheRef.current) {
-        if (Math.abs(key - currentFrame) > 60) {
-          imageCacheRef.current.delete(key);
-        }
-      }
-    }
-  }, [currentFrame, mode, sequenceConfig]);
-
-  // Frame ticker timer at 25 FPS
-  useEffect(() => {
-    if (mode !== 'sequence') return;
-
-    const fps = sequenceConfig.fps || 25;
-    const intervalTime = 1000 / fps;
-    const start = sequenceConfig.startFrame || 1;
-    const total = sequenceConfig.totalFrames || 744;
-
-    const interval = setInterval(() => {
-      setCurrentFrame((prev) => {
-        const next = prev + 1;
-        if (next >= start + total) {
-          return start; // Loop seamlessly
-        }
-        return next;
-      });
-    }, intervalTime);
-
-    return () => clearInterval(interval);
-  }, [mode, sequenceConfig]);
-
-  // Draw frame onto hardware-accelerated Canvas (zero flicker, zero blank frames)
-  useEffect(() => {
-    if (mode !== 'sequence') return;
+    if (mode !== 'sequence') return undefined;
 
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas) return undefined;
+
     const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
+    if (!ctx) return undefined;
 
-    const cachedImg = imageCacheRef.current.get(currentFrame);
+    const cfg = { folder, prefix, extension, padZeroes };
+    const endFrame = startFrame + totalFrames;
+    const frameInterval = 1000 / (fps || 25);
 
-    const draw = (img) => {
-      if (!canvas) return;
-      if (canvas.width !== img.naturalWidth && img.naturalWidth > 0) {
+    let currentFrame = startFrame;
+    let lastDrawnFrame = -1;
+    let lastTimestamp = 0;
+    let rafId = null;
+    let isVisible = true;
+    let isDocumentVisible = typeof document === 'undefined' || !document.hidden;
+    let cancelled = false;
+
+    const wrapFrame = (frame) => {
+      if (frame >= endFrame) {
+        return startFrame + ((frame - startFrame) % totalFrames);
+      }
+      return frame;
+    };
+
+    const drawImage = (img, frameNum) => {
+      if (cancelled || !img.complete || img.naturalWidth <= 0) return false;
+      if (canvas.width !== img.naturalWidth || canvas.height !== img.naturalHeight) {
         canvas.width = img.naturalWidth;
         canvas.height = img.naturalHeight;
       }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
+      lastDrawnFrame = frameNum;
+      return true;
     };
 
-    if (cachedImg && cachedImg.complete && cachedImg.naturalWidth > 0) {
-      draw(cachedImg);
-    } else {
-      const freshImg = new Image();
-      freshImg.src = getFrameFilename(currentFrame);
-      freshImg.onload = () => {
-        imageCacheRef.current.set(currentFrame, freshImg);
-        draw(freshImg);
-      };
+    const preloadAhead = (fromFrame) => {
+      for (let i = 1; i <= BUFFER_AHEAD; i += 1) {
+        const target = wrapFrame(fromFrame + i);
+        getOrLoadFrame(getFrameUrl(target, cfg));
+      }
+    };
+
+    // Always draw frame 1 immediately so logo renders on first paint
+    const firstUrl = getFrameUrl(startFrame, cfg);
+    const firstImg = getOrLoadFrame(firstUrl, (loadedImg) => {
+      if (lastDrawnFrame === -1) {
+        drawImage(loadedImg, startFrame);
+      }
+    });
+    if (firstImg.complete && firstImg.naturalWidth > 0) {
+      drawImage(firstImg, startFrame);
     }
-  }, [currentFrame, mode]);
+
+    const tick = (timestamp) => {
+      if (cancelled || !isVisible || !isDocumentVisible) {
+        rafId = null;
+        return;
+      }
+
+      if (!lastTimestamp) {
+        lastTimestamp = timestamp;
+        preloadAhead(currentFrame);
+      }
+
+      const elapsed = timestamp - lastTimestamp;
+      if (elapsed >= frameInterval) {
+        const nextFrame = wrapFrame(currentFrame + 1);
+        const nextUrl = getFrameUrl(nextFrame, cfg);
+        const nextImg = getOrLoadFrame(nextUrl);
+
+        if (nextImg.complete && nextImg.naturalWidth > 0) {
+          drawImage(nextImg, nextFrame);
+          currentFrame = nextFrame;
+          lastTimestamp = timestamp - (elapsed % frameInterval);
+          preloadAhead(currentFrame);
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (!cancelled && isVisible && isDocumentVisible && rafId === null) {
+        lastTimestamp = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    let observer = null;
+    if (typeof IntersectionObserver !== 'undefined' && container) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isVisible = Boolean(entry?.isIntersecting);
+          if (isVisible) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(container);
+    } else {
+      startLoop();
+    }
+
+    const onVisibilityChange = () => {
+      isDocumentVisible = !document.hidden;
+      if (isDocumentVisible) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      cancelled = true;
+      stopLoop();
+      if (observer) observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [mode, folder, prefix, extension, startFrame, totalFrames, fps, padZeroes]);
 
   // Mode 1: High-Performance Canvas Image Sequence (Flicker-Free)
   if (mode === 'sequence') {
     return (
-      <div className={`relative flex items-center justify-center shrink-0 ${className}`}>
+      <div ref={containerRef} className={`relative flex items-center justify-center shrink-0 ${className}`}>
         <canvas
           ref={canvasRef}
           width={500}
@@ -128,7 +221,6 @@ export const AnimatedLogo = ({
           className="h-full w-auto object-contain select-none pointer-events-none drop-shadow-md"
           aria-label={alt}
         />
-        {/* Hidden fallback image for SEO and screen readers */}
         <span className="sr-only">{alt}</span>
       </div>
     );
@@ -138,7 +230,7 @@ export const AnimatedLogo = ({
   if (mode === 'gif') {
     return (
       <div className={`relative flex items-center justify-center shrink-0 ${className}`}>
-        <img src={singleImageSrc} alt={alt} className="h-full w-auto object-contain" />
+        <img src={singleImageSrc} alt={alt} className="h-full w-auto object-contain" decoding="async" />
       </div>
     );
   }
