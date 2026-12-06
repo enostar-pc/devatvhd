@@ -1,7 +1,7 @@
 {
   "name": "DEVA TV",
   "channelFullName": "Deva TV HD - St. Devasahayam Television",
-  "tagline": "Voice of Faith, Light of Hope",
+  "tagline": "",
   "tamilTagline": "புனித தேவசகாயம் தொலைக்காட்சி",
   "shortDesc": "Deva TV is a 24x7 Christian Devotional & Cultural Television Channel broadcasting Live from Kanyakumari to homes worldwide.",
   "tickerAnnouncement": "Holy Masses: 07:00 AM (Arul Thedal), 12:00 PM (KC Trichy), 08:00 PM (Vailankanni) | Daily Rosary: 06:10 AM & 06:00 PM | Bible Movies: 02:00 PM & 10:10 PM | St. George Kurusady, Elanthavilai",
@@ -161,7 +161,9 @@
       "host": "Celebrant Priest",
       "duration": "60 min",
       "isLive": true,
-      "excludeDays": ["sunday"],
+      "excludeDays": [
+        "sunday"
+      ],
       "image": "/images/church-festival-live.jpg"
     },
     {
@@ -173,7 +175,9 @@
       "host": "Celebrant Priest",
       "duration": "60 min",
       "isLive": true,
-      "days": ["sunday"],
+      "days": [
+        "sunday"
+      ],
       "image": "/images/church-festival-live.jpg"
     },
     {
@@ -205,7 +209,9 @@
       "host": "KC Trichy Celebrants",
       "duration": "120 min",
       "isLive": true,
-      "excludeDays": ["sunday"],
+      "excludeDays": [
+        "sunday"
+      ],
       "image": "/images/schedule/trichy-mass.jpg"
     },
     {
@@ -297,7 +303,9 @@
       "category": "Teachings",
       "host": "Vatican Media",
       "duration": "10 min",
-      "days": ["sunday"],
+      "days": [
+        "sunday"
+      ],
       "image": "/images/schedule/yesuvai-kanbom.jpg"
     },
     {
