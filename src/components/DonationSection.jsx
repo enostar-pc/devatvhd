@@ -1,23 +1,31 @@
 import React from 'react';
 import { useChannel } from '../context/ChannelContext';
-import { Landmark, Copy } from 'lucide-react';
+import { Landmark, Copy, Smartphone, ExternalLink } from 'lucide-react';
 
 export const DonationSection = () => {
   const { config, showToast } = useChannel();
 
   const copyToClipboard = (text, label) => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(text);
+      navigator.clipboard.writeText(text).catch(() => {});
       showToast(`Copied ${label}: ${text} to clipboard!`, 'success');
     }
   };
 
-  const upiUri = encodeURIComponent(
-    `upi://pay?pa=${config.donation.upiId}&pn=${encodeURIComponent(config.name)}&cu=INR`
-  );
+  const rawUpiId = String(config.donation.upiId || '').trim();
+  const payeeName = config.donation.trustName || config.name || 'DEVA TV';
+  const upiPayUrl = `upi://pay?pa=${encodeURIComponent(rawUpiId)}&pn=${encodeURIComponent(payeeName)}&tn=${encodeURIComponent(`Support ${config.name}`)}&cu=INR`;
+  const upiUri = encodeURIComponent(upiPayUrl);
   const qrUrl =
     config.donation.qrImage ||
     `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${upiUri}`;
+
+  const handleUpiLaunch = () => {
+    if (navigator.clipboard && rawUpiId) {
+      navigator.clipboard.writeText(rawUpiId).catch(() => {});
+    }
+    showToast(`Opening UPI app for ${rawUpiId} (UPI copied to clipboard)`, 'info');
+  };
 
   return (
     <section id="donate" className="py-20 bg-amber-50/50">
@@ -123,6 +131,19 @@ export const DonationSection = () => {
                       Copy
                     </button>
                   </div>
+
+                  {rawUpiId && (
+                    <a
+                      href={upiPayUrl}
+                      onClick={handleUpiLaunch}
+                      className="mt-3 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-400 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition"
+                      title={`Open installed UPI app to pay ${rawUpiId}`}
+                    >
+                      <Smartphone className="w-4 h-4 shrink-0" />
+                      <span>Pay Now via UPI App</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                    </a>
+                  )}
 
                   <div className="flex items-center justify-center gap-4 mt-4 text-xs font-semibold text-emerald-100">
                     <span>GPay</span>
