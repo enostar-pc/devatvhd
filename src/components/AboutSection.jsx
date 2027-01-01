@@ -1,11 +1,13 @@
 import React from 'react';
 import { useChannel } from '../context/ChannelContext';
-import { MapPin, Tv, Youtube, Users, ExternalLink, Navigation } from 'lucide-react';
+import { MapPin, Tv, Users, ExternalLink, Navigation } from 'lucide-react';
 import { WhatsAppIcon, getWhatsAppUrl } from './WhatsAppIcon';
+import { YouTubeIcon, getYouTubeUrl } from './YouTubeIcon';
 
 export const AboutSection = () => {
   const { config } = useChannel();
   const whatsappUrl = getWhatsAppUrl(config);
+  const youtubeUrl = getYouTubeUrl(config);
 
   return (
     <section id="about" className="py-20 bg-white">
@@ -45,11 +47,17 @@ export const AboutSection = () => {
                 <span className="font-black text-xl text-slate-900">24/7</span>
                 <p className="text-[11px] text-slate-500 font-semibold">HD Broadcast</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                <Youtube className="w-5 h-5 text-red-600 mx-auto mb-1" />
-                <span className="font-black text-xl text-slate-900">@devatvin</span>
+              <a
+                href={youtubeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="p-3.5 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200 hover:border-red-200 text-center transition block"
+                title="Open Deva TV YouTube Channel"
+              >
+                <YouTubeIcon className="w-6 h-5 text-[#FF0000] mx-auto mb-1" />
+                <span className="font-black text-xl text-slate-900">{config.youtubeStream?.channelHandle || '@devatvin'}</span>
                 <p className="text-[11px] text-slate-500 font-semibold">Official Channel</p>
-              </div>
+              </a>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
                 <Users className="w-5 h-5 text-blue-600 mx-auto mb-1" />
                 <span className="font-black text-xl text-slate-900">1000+</span>
@@ -79,6 +87,31 @@ export const AboutSection = () => {
               </div>
               <span className="text-xs font-bold text-emerald-700 bg-white px-3 py-1.5 rounded-xl border border-emerald-200 shadow-xs shrink-0 inline-flex items-center gap-1 group-hover:bg-[#25D366] group-hover:text-white group-hover:border-[#25D366] transition">
                 Chat <ExternalLink className="w-3.5 h-3.5" />
+              </span>
+            </a>
+
+            <a
+              href={youtubeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 p-4 rounded-2xl bg-red-50/90 hover:bg-red-100/90 border border-red-200 shadow-sm flex items-center justify-between gap-4 transition group"
+              title="Open Deva TV on YouTube"
+            >
+              <div className="flex items-center gap-3.5">
+                <span className="w-11 h-11 rounded-xl bg-[#FF0000] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+                  <YouTubeIcon className="w-6 h-6" />
+                </span>
+                <div>
+                  <span className="font-bold text-slate-900 text-sm block">
+                    Watch Deva TV on YouTube
+                  </span>
+                  <span className="text-xs text-red-800 font-medium">
+                    Tap logo to visit {config.youtubeStream?.channelHandle || '@devatvin'} on YouTube
+                  </span>
+                </div>
+              </div>
+              <span className="text-xs font-bold text-red-700 bg-white px-3 py-1.5 rounded-xl border border-red-200 shadow-xs shrink-0 inline-flex items-center gap-1 group-hover:bg-[#FF0000] group-hover:text-white group-hover:border-[#FF0000] transition">
+                Watch <ExternalLink className="w-3.5 h-3.5" />
               </span>
             </a>
           </div>
