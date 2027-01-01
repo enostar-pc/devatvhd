@@ -1,9 +1,10 @@
 import React from 'react';
 import { useChannel } from '../context/ChannelContext';
-import { CalendarCheck, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { WhatsAppIcon, getWhatsAppUrl } from './WhatsAppIcon';
 
 export const ServicesSection = () => {
-  const { config, openBooking } = useChannel();
+  const { config } = useChannel();
 
   return (
     <section id="services" className="py-20 bg-white border-y border-slate-200">
@@ -53,12 +54,17 @@ export const ServicesSection = () => {
                   <p className="text-xs text-amber-600 font-semibold mb-1">{svc.tamilTitle}</p>
                   <p className="text-sm text-slate-600 leading-relaxed">{svc.description}</p>
                 </div>
-                <button
-                  onClick={() => openBooking(svc.id)}
+                <a
+                  href={getWhatsAppUrl(
+                    config,
+                    `Hello Deva TV, I would like to book / sponsor: ${svc.title} (Suggested Offering: ₹${svc.suggestedOffering}).`
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
                   className="mt-5 w-full py-2.5 px-4 rounded-xl btn-gold font-medium text-sm flex items-center justify-center gap-2"
                 >
-                  <CalendarCheck className="w-4 h-4" /> Book / Sponsor Online
-                </button>
+                  <WhatsAppIcon className="w-4 h-4" /> Book / Sponsor Online
+                </a>
               </div>
             </div>
           ))}

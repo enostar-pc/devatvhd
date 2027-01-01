@@ -1,11 +1,14 @@
 import React from 'react';
 
-export const getWhatsAppUrl = (config) => {
+export const getWhatsAppUrl = (config, message = '') => {
   const digits = String(config?.contact?.whatsapp || '').replace(/[^0-9]/g, '');
-  if (digits) {
-    return `https://wa.me/${digits}`;
-  }
-  return config?.social?.whatsapp || 'https://wa.me/916379488536';
+  const baseUrl = digits
+    ? `https://wa.me/${digits}`
+    : (config?.social?.whatsapp || 'https://wa.me/916379488536');
+
+  if (!message) return baseUrl;
+  const separator = baseUrl.includes('?') ? '&' : '?';
+  return `${baseUrl}${separator}text=${encodeURIComponent(message)}`;
 };
 
 export const WhatsAppIcon = ({ className = 'w-5 h-5' }) => (
