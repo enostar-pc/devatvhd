@@ -32,6 +32,9 @@ const getOrLoadFrame = (url, onFirstLoad) => {
 
   const img = new Image();
   img.decoding = 'async';
+  img.onerror = () => {
+    img.dataset.error = '1';
+  };
   if (onFirstLoad) {
     img.onload = () => onFirstLoad(img);
   }
@@ -153,6 +156,10 @@ export const AnimatedLogo = ({
           currentFrame = nextFrame;
           lastTimestamp = timestamp - (elapsed % frameInterval);
           preloadAhead(currentFrame);
+        } else if (nextImg.dataset?.error === '1') {
+          currentFrame = nextFrame;
+          lastTimestamp = timestamp;
+          preloadAhead(currentFrame);
         }
       }
 
@@ -218,7 +225,7 @@ export const AnimatedLogo = ({
           ref={canvasRef}
           width={500}
           height={281}
-          className="h-full w-auto object-contain select-none pointer-events-none drop-shadow-md"
+          className="max-h-full max-w-full h-full w-auto object-contain select-none pointer-events-none drop-shadow-md"
           aria-label={alt}
         />
         <span className="sr-only">{alt}</span>
