@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useChannel } from '../context/ChannelContext';
 import { HlsPlayer } from './HlsPlayer';
-import { Crown, Volume2, Share2, Clock, Sparkles, Smartphone } from 'lucide-react';
+import { Crown, Share2, Clock, Sparkles, Smartphone } from 'lucide-react';
 import { WhatsAppIcon, getWhatsAppUrl } from './WhatsAppIcon';
 import { filterScheduleByDay, getIstDate, getIstDayName, parseTimeToMinutes } from '../utils/schedule';
 
@@ -117,13 +117,6 @@ export const HeroSection = () => {
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                <button
-                  onClick={() => showToast('Audio volume maximized!', 'info')}
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-xs transition border border-white/10"
-                  title="Audio Control"
-                >
-                  <Volume2 className="w-4 h-4" />
-                </button>
                 <button
                   onClick={handleShare}
                   className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-xs flex items-center gap-1.5 transition border border-white/10"
