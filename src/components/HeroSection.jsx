@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { useChannel } from '../context/ChannelContext';
 import { HlsPlayer } from './HlsPlayer';
 import { Crown, Volume2, Share2, Clock, Sparkles, Smartphone } from 'lucide-react';
+import { WhatsAppIcon, getWhatsAppUrl } from './WhatsAppIcon';
 import { filterScheduleByDay, getIstDate, getIstDayName, parseTimeToMinutes } from '../utils/schedule';
 
 export const HeroSection = () => {
-  const { config, showToast, openBooking } = useChannel();
+  const { config, showToast } = useChannel();
 
   // Find current and up next program based on IST clock & day of week
   const { currentProgram, nextProgram } = useMemo(() => {
@@ -63,12 +64,15 @@ export const HeroSection = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => openBooking('mass_sponsor')}
+            <a
+              href={getWhatsAppUrl(config, "Hello Deva TV, I would like to sponsor Today's Holy Mass.")}
+              target="_blank"
+              rel="noreferrer"
               className="btn-gold text-xs font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 shadow-lg"
             >
               <Crown className="w-4 h-4 text-white" /> Sponsor Today's Mass
-            </button>
+              <WhatsAppIcon className="w-3.5 h-3.5" />
+            </a>
             {config.social?.playStore && (
               <a
                 href={config.social.playStore}
