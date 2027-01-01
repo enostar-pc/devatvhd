@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useChannel } from '../context/ChannelContext';
 import { MapPin, Phone, Mail, Send, Navigation, ExternalLink, Instagram, Facebook } from 'lucide-react';
+import { WhatsAppIcon, getWhatsAppUrl } from './WhatsAppIcon';
 
 export const ContactSection = () => {
   const { config, showToast } = useChannel();
+  const whatsappUrl = getWhatsAppUrl(config);
   const [formData, setFormData] = useState({
     name: '',
     contact: '',
@@ -86,6 +88,27 @@ export const ContactSection = () => {
                 </p>
               </div>
             </div>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-white p-6 rounded-2xl border border-emerald-200 hover:border-[#25D366] shadow-sm flex items-start gap-4 transition group"
+              title="Open Deva TV WhatsApp"
+            >
+              <span className="w-12 h-12 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                <WhatsAppIcon className="w-7 h-7" />
+              </span>
+              <div className="flex-1">
+                <h4 className="font-bold text-slate-800 text-sm">Official WhatsApp</h4>
+                <p className="text-xs text-slate-600 mt-1">
+                  WhatsApp Desk: <span className="font-semibold text-emerald-700">{config.contact.whatsapp}</span>
+                </p>
+                <span className="text-emerald-700 group-hover:text-emerald-800 group-hover:underline font-bold text-xs inline-flex items-center gap-1 mt-2">
+                  Chat on WhatsApp <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </a>
 
             {/* Studio Map Box */}
             <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
@@ -208,7 +231,7 @@ export const ContactSection = () => {
                   Scan & Follow Deva TV HD
                 </h4>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Scan this QR code with your phone camera to watch reels, daily devotional clips, and feast updates on Instagram & Facebook.
+                  Scan this QR code with your phone camera to watch reels, daily devotional clips, and feast updates on Instagram, Facebook & WhatsApp.
                 </p>
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mt-3">
                   <a
@@ -226,6 +249,15 @@ export const ContactSection = () => {
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition"
                   >
                     <Facebook className="w-3.5 h-3.5" /> Facebook Page
+                  </a>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold shadow-sm transition"
+                    title="Open Deva TV WhatsApp"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" /> WhatsApp
                   </a>
                 </div>
               </div>

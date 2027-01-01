@@ -1,9 +1,11 @@
 import React from 'react';
 import { useChannel } from '../context/ChannelContext';
 import { MapPin, Tv, Youtube, Users, ExternalLink, Navigation } from 'lucide-react';
+import { WhatsAppIcon, getWhatsAppUrl } from './WhatsAppIcon';
 
 export const AboutSection = () => {
   const { config } = useChannel();
+  const whatsappUrl = getWhatsAppUrl(config);
 
   return (
     <section id="about" className="py-20 bg-white">
@@ -54,6 +56,31 @@ export const AboutSection = () => {
                 <p className="text-[11px] text-slate-500 font-semibold">Feasts Covered</p>
               </div>
             </div>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 p-4 rounded-2xl bg-emerald-50/90 hover:bg-emerald-100/90 border border-emerald-200 shadow-sm flex items-center justify-between gap-4 transition group"
+              title="Open Deva TV on WhatsApp"
+            >
+              <div className="flex items-center gap-3.5">
+                <span className="w-11 h-11 rounded-xl bg-[#25D366] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+                  <WhatsAppIcon className="w-6 h-6" />
+                </span>
+                <div>
+                  <span className="font-bold text-slate-900 text-sm block">
+                    Connect with Deva TV on WhatsApp
+                  </span>
+                  <span className="text-xs text-emerald-800 font-medium">
+                    Tap logo to message {config.contact.whatsapp} directly
+                  </span>
+                </div>
+              </div>
+              <span className="text-xs font-bold text-emerald-700 bg-white px-3 py-1.5 rounded-xl border border-emerald-200 shadow-xs shrink-0 inline-flex items-center gap-1 group-hover:bg-[#25D366] group-hover:text-white group-hover:border-[#25D366] transition">
+                Chat <ExternalLink className="w-3.5 h-3.5" />
+              </span>
+            </a>
           </div>
 
           {/* Interactive Deva TV Studio Location Map */}
