@@ -50,7 +50,7 @@ export const AboutSection = () => {
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
                 <Users className="w-5 h-5 text-blue-600 mx-auto mb-1" />
-                <span className="font-black text-xl text-slate-900">100+</span>
+                <span className="font-black text-xl text-slate-900">1000+</span>
                 <p className="text-[11px] text-slate-500 font-semibold">Feasts Covered</p>
               </div>
             </div>
